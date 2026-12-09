@@ -137,7 +137,8 @@
     </div>
 </div>
 
-<script src="catalogue.js"></script>
+<!-- catalogue toujours relu à jour (sinon le téléphone garde l'ancien jusqu'à 10 min) -->
+<script>document.write('<script src="catalogue.js?v=' + Date.now() + '"><\/script>');</script>
 <script src="stats.js"></script>
 <script src="app.js"></script>
 </body>
