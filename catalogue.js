@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:41:35
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:44:02
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -28,6 +28,16 @@ window.MEMORY_CRAFT = {
         }
       ],
       "articles": [
+        {
+          "titre": "For bestfriend",
+          "photos": [
+            "images/cadres/img_5092-mxg8mspi0.jpg"
+          ],
+          "prix": "",
+          "message": "",
+          "badge": "Nouveau",
+          "collection": "a4"
+        },
         {
           "titre": "Collage aesthetic ",
           "photos": [
