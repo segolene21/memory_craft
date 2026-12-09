@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:53:54
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:05:13
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -312,10 +312,50 @@ window.MEMORY_CRAFT = {
       "collections": [],
       "articles": [
         {
+          "titre": "Animath & Laura",
+          "photos": [
+            "images/polaroids/img_5791-mxg98jfr0.jpg",
+            "images/polaroids/img_5787-mxg98jfr1.jpg",
+            "images/polaroids/img_5796-mxg98jfr2.jpg"
+          ],
+          "prix": "",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
+          "titre": "Nouvelle création",
+          "photos": [
+            "images/polaroids/img_6888-mxg97pk20.jpg"
+          ],
+          "prix": "",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
+          "titre": "Polaroids & magazine ",
+          "photos": [
+            "images/polaroids/img_7032-mxg95sny0.jpg",
+            "images/polaroids/img_5367-mxg95sny1.jpg",
+            "images/polaroids/img_3863-mxg95sny2.jpg"
+          ],
+          "prix": "9 à 1200",
+          "message": "Le combo de souvenirs parfait ",
+          "badge": "Nouveau"
+        },
+        {
+          "titre": "Nos polaroids",
+          "photos": [
+            "images/polaroids/img_5317-mxg92ilq0.jpg"
+          ],
+          "prix": "",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
           "titre": "Polaroids dans une boîte",
           "photos": [
-            "images/polaroids/en-main-01.jpg",
-            "images/polaroids/boite-polaroids.jpeg"
+            "images/polaroids/boite-polaroids.jpeg",
+            "images/polaroids/img_5670-mxg93jnh0.jpg"
           ],
           "prix": "1 200 FCFA les 9",
           "message": "Des polaroids glissés entre les lettres roulées : la surprise dans la surprise.",
