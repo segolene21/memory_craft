@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:44:02
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:52:08
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -28,6 +28,16 @@ window.MEMORY_CRAFT = {
         }
       ],
       "articles": [
+        {
+          "titre": "Nouvelle création",
+          "photos": [
+            "images/cadres/img_4401-mxg8sv0g0.jpg"
+          ],
+          "prix": "",
+          "message": "",
+          "badge": "Nouveau",
+          "collection": "a4"
+        },
         {
           "titre": "For bestfriend",
           "photos": [
@@ -153,6 +163,17 @@ window.MEMORY_CRAFT = {
       "collections": [],
       "articles": [
         {
+          "titre": "Bethsaleele",
+          "photos": [
+            "images/boites/img_3930-mxg8vrj00.jpg",
+            "images/boites/img_3927-mxg8vrj01.jpg",
+            "images/boites/img_3900-mxg8vrj02.jpg"
+          ],
+          "prix": "",
+          "message": "Une magnifique boîte contenant 20 lettres pour ses 20 ans",
+          "badge": "Nouveau"
+        },
+        {
           "titre": "Coffret blanc Memory Craft",
           "photos": [
             "images/boites/coffret-blanc-01.jpg",
@@ -160,7 +181,7 @@ window.MEMORY_CRAFT = {
             "images/boites/coffret-blanc-03.jpg",
             "images/boites/coffret-blanc-04.jpg"
           ],
-          "prix": "À partir de 12 500 FCFA",
+          "prix": "10000 FCFA",
           "message": "Un coffret blanc aimanté, des rouleaux noués de rubans irisés et une lettre d'introduction pour commencer la lecture.",
           "badge": ""
         },
