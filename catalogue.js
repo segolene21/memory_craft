@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:19:00
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:26:22
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -45,6 +45,16 @@ window.MEMORY_CRAFT = {
           ],
           "prix": "",
           "message": "",
+          "badge": "Nouveau",
+          "collection": "a4"
+        },
+        {
+          "titre": "Sum shi",
+          "photos": [
+            "images/cadres/img_3710-mxga0ve20.jpg"
+          ],
+          "prix": "",
+          "message": "Un cadre aussi nerf que celui pour qui il a été créé.",
           "badge": "Nouveau",
           "collection": "a4"
         },
@@ -119,16 +129,6 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Happy Valentine's Day",
-          "collection": "a4",
-          "photos": [
-            "images/cadres/valentine-a4.jpeg"
-          ],
-          "prix": "",
-          "message": "Une mosaïque de souvenirs, un QR code surprise et un mot d'amour.",
-          "badge": ""
-        },
-        {
           "titre": "Collage grand format",
           "collection": "a4",
           "photos": [
@@ -136,6 +136,16 @@ window.MEMORY_CRAFT = {
           ],
           "prix": "",
           "message": "Toutes vos photos réunies autour d'une date qui compte.",
+          "badge": ""
+        },
+        {
+          "titre": "Happy Valentine's Day",
+          "collection": "a4",
+          "photos": [
+            "images/cadres/valentine-a4.jpeg"
+          ],
+          "prix": "",
+          "message": "Une mosaïque de souvenirs, un QR code surprise et un mot d'amour.",
           "badge": ""
         }
       ]
