@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:05:13
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:19:00
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -372,7 +372,19 @@ window.MEMORY_CRAFT = {
     "photos": [
       "images/emballages/paquets-01.jpg",
       "images/emballages/paquets-02.jpg",
-      "images/emballages/sacs-cadeaux.jpeg"
+      "images/emballages/sacs-cadeaux.jpeg",
+      "images/emballages/img_7048-mxg9kbzh0.jpg",
+      "images/emballages/img_7055-mxg9kbzh1.jpg",
+      "images/emballages/img_7054-mxg9kbzh2.jpg",
+      "images/emballages/img_6432-mxg9kbzh3.jpg",
+      "images/emballages/img_6718-mxg9kbzh4.jpg",
+      "images/emballages/img_5267-mxg9kbzh5.jpg",
+      "images/emballages/img_4277-mxg9kbzh6.jpg",
+      "images/emballages/img_4297-mxg9kbzh7.jpg",
+      "images/emballages/temp_image_4a6cef26-a1c1-436c-9295-0898e-mxg9kbzh8.jpg",
+      "images/emballages/img_8935-mxg9kbzh9.jpg",
+      "images/emballages/img_0058-mxg9kbzh10.jpg",
+      "images/emballages/temp_image_66eea114-a989-4eb4-82f1-59ba0-mxg9kbzi11.jpg"
     ]
   }
 };
