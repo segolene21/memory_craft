@@ -269,10 +269,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 (function(){
 "use strict";
 
-/* ---------- Code d'accès (à changer ici) ----------
-   C'est un simple verrou pour éviter les curieux : les compteurs
-   eux-mêmes ne contiennent aucune donnée personnelle. */
-var CODE = "memory2026";
+/* ---------- Code d'accès ----------
+   Le code n'est pas écrit ici : seulement son empreinte (PBKDF2-SHA256).
+   Pour le changer, demander une nouvelle empreinte (sel + empreinte). */
+var CODE_SEL = "06c9f198df7b951650a74c3340310820", CODE_TOURS = 250000,
+    CODE_EMPREINTE = "a7e6f3ca1e2e2fc005341645b08115804f3d423ebc0a1ba16d201a448e110945";
 
 var S = window.MC_STATS, DATA = window.MEMORY_CRAFT;
 var $ = function(s,r){return (r||document).querySelector(s);};
@@ -289,9 +290,20 @@ function entrer(){
 var gf=$("#gate-form");
 if(gf) gf.addEventListener("submit",function(e){
   e.preventDefault();
-  if($("#code").value.trim()===CODE) entrer();
-  else { $("#gate-err").textContent="Code incorrect"; $("#code").select(); }
+  var btn=gf.querySelector("button"); btn.disabled=true; $("#gate-err").textContent="";
+  empreinte($("#code").value.trim()).then(function(h){
+    if(h===CODE_EMPREINTE) entrer();
+    else { $("#gate-err").textContent="Code incorrect"; $("#code").select(); }
+  }).catch(function(){
+    $("#gate-err").textContent="Ce navigateur ne peut pas vérifier le code : ouvre la page en https.";
+  }).then(function(){ btn.disabled=false; });
 });
+function empreinte(txt){
+  var sel=new Uint8Array(CODE_SEL.match(/../g).map(function(x){return parseInt(x,16);}));
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(txt),"PBKDF2",false,["deriveBits"])
+    .then(function(k){ return crypto.subtle.deriveBits({name:"PBKDF2",salt:sel,iterations:CODE_TOURS,hash:"SHA-256"},k,256); })
+    .then(function(b){ return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join(""); });
+}
 
 function init(){
   var h=new Date().getHours();
