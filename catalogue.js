@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:26:22
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:28:12
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -29,16 +29,6 @@ window.MEMORY_CRAFT = {
       ],
       "articles": [
         {
-          "titre": "Nouvelle création",
-          "photos": [
-            "images/cadres/img_4401-mxg8sv0g0.jpg"
-          ],
-          "prix": "",
-          "message": "",
-          "badge": "Nouveau",
-          "collection": "a4"
-        },
-        {
           "titre": "For bestfriend",
           "photos": [
             "images/cadres/img_5092-mxg8mspi0.jpg"
@@ -59,22 +49,22 @@ window.MEMORY_CRAFT = {
           "collection": "a4"
         },
         {
-          "titre": "Collage aesthetic ",
-          "photos": [
-            "images/cadres/img_5080-mxg8jmth0.jpg"
-          ],
-          "prix": "",
-          "message": "",
-          "badge": "Nouveau",
-          "collection": "a5"
-        },
-        {
           "titre": "Nouvelle création",
           "photos": [
             "images/cadres/img_5248-mxg86kvv0.jpg"
           ],
           "prix": "",
           "message": "Un collage de 4 photos ",
+          "badge": "Nouveau",
+          "collection": "a5"
+        },
+        {
+          "titre": "Collage aesthetic ",
+          "photos": [
+            "images/cadres/img_5080-mxg8jmth0.jpg"
+          ],
+          "prix": "",
+          "message": "",
           "badge": "Nouveau",
           "collection": "a5"
         },
@@ -97,6 +87,16 @@ window.MEMORY_CRAFT = {
           "prix": "",
           "message": "Pellicule photo, appareil vintage et touches roses pour une reine.",
           "badge": ""
+        },
+        {
+          "titre": "Nouvelle création",
+          "photos": [
+            "images/cadres/img_4401-mxg8sv0g0.jpg"
+          ],
+          "prix": "",
+          "message": "",
+          "badge": "Nouveau",
+          "collection": "a4"
         },
         {
           "titre": "Portrait élégant",
