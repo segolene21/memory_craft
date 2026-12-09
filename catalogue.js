@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:52:08
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 15:53:54
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -188,7 +188,9 @@ window.MEMORY_CRAFT = {
         {
           "titre": "Boîte Sweetlove orange",
           "photos": [
-            "images/boites/boite-orange.jpeg"
+            "images/boites/boite-orange.jpeg",
+            "images/boites/img_0747-mxg900l70.jpg",
+            "images/boites/img_0748-mxg900l71.jpg"
           ],
           "prix": "À partir de 12 500 FCFA",
           "message": "Grande boîte aimantée, lettres roulées et rubans « Sweetlove ».",
