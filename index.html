@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Craft</title>
+    <meta name="description" content="Memory Craft — cadres photos, boîtes à lettres, magazines et polaroids personnalisés à Cotonou. Because love deserves to be remembered.">
+    <meta property="og:title" content="Memory Craft">
+    <meta property="og:description" content="Because Love Deserves To Be Remembered.">
+    <meta property="og:image" content="images/logo-carre.png">
+    <link rel="icon" href="images/logo-carre.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>try{if(sessionStorage.getItem("mc_intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
+</head>
+<body>
+
+<!-- ================= OUVERTURE ================= -->
+<div class="intro" id="intro" aria-hidden="true">
+    <img class="intro-logo" src="images/logo-rouge.png" alt="">
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="top-bar">
+    <nav class="navbar">
+        <a href="#" class="logo" aria-label="Memory Craft, accueil"><img src="images/logo-rouge.png" alt="Memory Craft"></a>
+        <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+        <ul class="menu" id="menu">
+            <!-- chapitres ajoutés automatiquement depuis catalogue.js -->
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+    <div class="hero-content">
+        <img class="hero-logo" src="images/logo-rouge.png" alt="Memory Craft">
+        <h1>Because Love Deserves To Be Remembered</h1>
+        <p>
+            Bienvenue dans l’univers de Memory Craft, un endroit où les souvenirs deviennent de véritables trésors. Chaque création est pensée avec délicatesse, élégance et beaucoup d’amour pour raconter votre histoire de la plus belle des façons. Ici, nous croyons que les émotions méritent d’être conservées, offertes et revécues encore et encore. Entrez dans un univers doux, raffiné et entièrement dédié à vos plus précieux souvenirs.
+        </p>
+        <h3>By a girl with love</h3>
+        <a href="#catalogues" class="hero-btn">Découvrir nos créations</a>
+    </div>
+</section>
+
+<!-- ================= LES CHAPITRES (générés depuis catalogue.js) ================= -->
+<div id="catalogues"></div>
+
+<!-- ================= EMBALLAGES ================= -->
+<section id="emballages" hidden></section>
+
+<noscript><p class="noscript">Activez JavaScript pour voir le catalogue, ou écrivez-nous sur <a href="https://wa.me/22947765652">WhatsApp</a>.</p></noscript>
+
+
+<!-- ================= UN PETIT MOT ================= -->
+<section id="message">
+    <div class="message-card reveal">
+        <h2>Un petit mot pour vous</h2>
+        <p>Merci d’avoir pris le temps de découvrir l’univers de <strong>Memory Craft</strong>. Votre visite compte déjà parmi les belles histoires que nous avons la chance de vivre.</p>
+        <p>Nous espérons que nos créations vous auront rappelé qu’un simple souvenir peut devenir un trésor lorsqu’il est créé avec amour et pensé avec le cœur.</p>
+        <p>Prenez soin de vous, créez de précieux souvenirs et n’oubliez jamais que les plus beaux sont ceux que l’on partage avec ceux que l’on aime.</p>
+        <h3>À très bientôt</h3>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img class="footer-img" src="images/logo-rouge.png" alt="Memory Craft">
+            <p>Because Love Deserves To Be Remembered.</p>
+        </div>
+        <div class="footer-links" id="footer-links">
+            <h4>Catalogue</h4>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>WhatsApp : <a href="https://wa.me/22947765652" target="_blank" rel="noopener">+229 01 47 76 56 52</a></p>
+            <p>Instagram : <a href="https://www.instagram.com/memo_rycraft" target="_blank" rel="noopener">memo_rycraft</a></p>
+            <p>TikTok : <a href="https://www.tiktok.com/@s_golne" target="_blank" rel="noopener">memorycraft</a></p>
+            <p>Cotonou, Bénin</p>
+        </div>
+    </div>
+    <p class="copyright">© <span id="annee">2026</span> Memory Craft — Tous droits réservés.</p>
+</footer>
+
+<!-- ================= FICHE PRODUIT & FORMULAIRE ================= -->
+<div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-titre">
+        <button class="modal-close" data-close aria-label="Fermer">×</button>
+        <div class="m-gallery">
+            <div class="m-main">
+                <img id="m-img" src="" alt="">
+                <button class="m-nav prev" aria-label="Photo précédente">‹</button>
+                <button class="m-nav next" aria-label="Photo suivante">›</button>
+                <span class="m-count" id="m-count"></span>
+            </div>
+        </div>
+        <div class="m-info">
+            <p class="m-cat" id="m-cat"></p>
+            <h3 id="m-titre"></h3>
+            <p class="m-prix" id="m-prix"></p>
+            <p class="m-message" id="m-message"></p>
+            <div class="m-thumbs" id="m-thumbs"></div>
+
+            <form class="m-form" id="m-form">
+                <p class="m-form-titre">Votre commande</p>
+                <label>Occasion
+                    <select id="f-occasion">
+                        <option value="">Choisir…</option>
+                        <option>Anniversaire</option>
+                        <option>Saint-Valentin</option>
+                        <option>Fête des mères / pères</option>
+                        <option>Mariage / fiançailles</option>
+                        <option>Remise de diplôme</option>
+                        <option>Juste pour faire plaisir</option>
+                    </select>
+                </label>
+                <label>Date d’anniversaire
+                    <input type="date" id="f-date">
+                </label>
+                <ol class="m-etapes" id="m-etapes">
+                    <li><span>1</span>Vous envoyez votre demande sur WhatsApp.</li>
+                    <li><span>2</span>Vous nous partagez vos photos, vos textes et vos idées.</li>
+                    <li><span>3</span>Nous validons le design ensemble, puis nous créons votre souvenir avec soin. Retrait sur place ou livraison.</li>
+                </ol>
+                <p class="m-delai" id="m-delai"></p>
+                <button type="submit" class="wa-btn" id="wa-btn">Commander sur WhatsApp</button>
+                <p class="m-note">Vous serez redirigé vers WhatsApp pour finaliser votre commande avec nous.</p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="catalogue.js"></script>
+<script src="stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

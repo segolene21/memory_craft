@@ -1,0 +1,122 @@
+/* =====================================================================
+   CATALOGUE MEMORY CRAFT
+   ---------------------------------------------------------------------
+   C'est le SEUL fichier à modifier pour mettre le catalogue à jour.
+
+   Pour ajouter une photo :
+     1. Mets la photo dans le bon dossier : images/cadres, images/boites,
+        images/magazines, images/polaroids ou images/emballages
+     2. Ajoute (ou modifie) un article ci-dessous avec le nom du fichier.
+        « collection » indique dans quelle galerie il apparaît
+        (par exemple "a5" ou "a4" pour les cadres).
+
+   Plus simple encore : ouvre admin.html > onglet « Catalogue »,
+   modifie tout à la souris puis clique « Télécharger catalogue.js »
+   et remplace ce fichier par celui téléchargé.
+
+   Attention : garde bien les guillemets "..." et les virgules.
+   ===================================================================== */
+
+window.MEMORY_CRAFT = {
+
+  whatsapp: "22947765652",          // numéro WhatsApp (sans + ni espaces)
+
+  catalogues: [
+
+    /* -------------------------- CADRES PHOTOS -------------------------- */
+    {
+      id: "cadres",
+      nom: "Cadres photos",
+      accroche: "Il y a des instants qu'on voudrait arrêter. Alors on les encadre.",
+      message: "Un sourire, une date, quelques mots qui comptent… Chaque cadre est composé à la main, autour de vos photos et de votre histoire, pour devenir ce souvenir que l'on regarde chaque jour et qui fait toujours sourire.",
+      delai: "Votre cadre est prêt 3 à 5 jours après la commande.",
+      tarifs: [],
+      collections: [
+        { id: "a5", titre: "Format A5", prix: "3 500 FCFA", texte: "Le petit format, délicat et intime : il se pose sur une table de chevet, un bureau, une étagère." },
+        { id: "a4", titre: "Format A4", prix: "5 000 FCFA", texte: "Le grand format, pour les histoires qui ont besoin de place : plus de photos, plus de mots, plus d'émotion." }
+      ],
+      articles: [
+        { titre: "21 Years Old", collection: "a5", photos: ["images/cadres/birthday-a5.jpeg"], prix: "", message: "Un anniversaire raconté en six photos et un message signé.", badge: "" },
+        { titre: "Boss Lady", collection: "a5", photos: ["images/cadres/boss-lady.jpeg"], prix: "", message: "Pellicule photo, appareil vintage et touches roses pour une reine.", badge: "" },
+        { titre: "Portrait élégant", collection: "a5", photos: ["images/cadres/portrait-blanc.jpeg"], prix: "", message: "Une seule photo, sublimée dans un cadre blanc et cuivre.", badge: "" },
+        { titre: "Création sur mesure", collection: "a5", photos: ["images/cadres/cadre-2.jpeg"], prix: "", message: "Votre design, vos photos, vos mots : on crée le cadre qui vous ressemble.", badge: "" },
+        { titre: "Happy Anniversary", collection: "a4", photos: ["images/cadres/anniversaire-a4.jpeg"], prix: "", message: "Collage photo, texte de remerciement et calendrier avec la date entourée.", badge: "" },
+        { titre: "Happy Valentine's Day", collection: "a4", photos: ["images/cadres/valentine-a4.jpeg"], prix: "", message: "Une mosaïque de souvenirs, un QR code surprise et un mot d'amour.", badge: "" },
+        { titre: "Collage grand format", collection: "a4", photos: ["images/cadres/cadre-1.jpeg"], prix: "", message: "Toutes vos photos réunies autour d'une date qui compte.", badge: "" }
+      ]
+    },
+
+    /* ------------------------- BOÎTES À LETTRES ------------------------ */
+    {
+      id: "boites",
+      nom: "Boîtes à lettres",
+      accroche: "Des dizaines de mots doux, roulés à la main.",
+      message: "Chaque lettre est écrite pour la personne aimée, roulée et nouée d'un ruban. On ouvre la boîte, on déroule un mot, puis un autre… Le prix de la boîte dépend du nombre de lettres.",
+      delai: "Votre boîte est prête 7 à 10 jours après la commande.",
+      tarifs: [
+        { libelle: "Une lettre", prix: "500 FCFA" },
+        { libelle: "Boîte", prix: "Selon le nombre de lettres" },
+        { libelle: "9 mini photos", prix: "1 200 FCFA" }
+      ],
+      collections: [],
+      articles: [
+        { titre: "Coffret blanc Memory Craft", photos: ["images/boites/coffret-blanc-01.jpg", "images/boites/coffret-blanc-02.jpg", "images/boites/coffret-blanc-03.jpg", "images/boites/coffret-blanc-04.jpg"], prix: "À partir de 12 500 FCFA", message: "Un coffret blanc aimanté, des rouleaux noués de rubans irisés et une lettre d'introduction pour commencer la lecture.", badge: "" },
+        { titre: "Boîte Sweetlove orange", photos: ["images/boites/boite-orange.jpeg"], prix: "À partir de 12 500 FCFA", message: "Grande boîte aimantée, lettres roulées et rubans « Sweetlove ».", badge: "" },
+        { titre: "Boîte écrin rouge", photos: ["images/boites/boite-rouge.jpeg"], prix: "À partir de 12 500 FCFA", message: "Un écrin rouge rempli de lettres nouées de bleu nuit.", badge: "" }
+      ]
+    },
+
+    /* ----------------------------- MAGAZINES --------------------------- */
+    {
+      id: "magazines",
+      nom: "Magazines",
+      accroche: "Son histoire, en couverture.",
+      message: "Un vrai magazine dont la personne que vous aimez est la star : une couverture, des pages de photos, des textes, des souvenirs. Une histoire qu'on feuillette encore et encore.",
+      delai: "Votre magazine est prêt 7 à 10 jours après la commande.",
+      // Magazines : la 1re photo est la couverture, les suivantes sont les pages
+      invitation: "Appuyez pour découvrir la totalité du magazine",
+      tarifs: [
+        { libelle: "12 pages", prix: "12 000 FCFA" },
+        { libelle: "Page supplémentaire", prix: "1 000 FCFA" }
+      ],
+      collections: [],
+      articles: [
+        { titre: "Amaelle Magazine", photos: ["images/magazines/amaelle-01.jpg", "images/magazines/amaelle-02.jpg", "images/magazines/amaelle-03.jpg", "images/magazines/amaelle-04.jpg", "images/magazines/amaelle-05.jpg", "images/magazines/amaelle-06.jpg", "images/magazines/amaelle-07.jpg", "images/magazines/amaelle-08.jpg", "images/magazines/amaelle-09.jpg", "images/magazines/amaelle-10.jpg"], prix: "À partir de 12 000 FCFA", message: "Une couverture dorée, son portrait en pages intérieures, des collages de ses plus beaux moments et le petit mot Memory Craft en quatrième de couverture.", badge: "" },
+        { titre: "Chapter, Twenty & Timeless", photos: ["images/magazines/chapter-01.jpg", "images/magazines/chapter-02.jpg", "images/magazines/chapter-03.jpg", "images/magazines/chapter-04.jpg", "images/magazines/chapter-05.jpg"], prix: "À partir de 12 000 FCFA", message: "Vingt ans de souvenirs : un mot d'accueil, l'editor's note, nos petits détails à nous et les 20 choses que j'aime chez toi.", badge: "" },
+        { titre: "Twenty-One & Timeless", photos: ["images/magazines/twenty-one-01.jpg", "images/magazines/twenty-one-02.jpg", "images/magazines/twenty-one-03.jpg", "images/magazines/twenty-one-04.jpg", "images/magazines/twenty-one-05.jpg", "images/magazines/twenty-one-06.jpg", "images/magazines/twenty-one-07.jpg"], prix: "À partir de 12 000 FCFA", message: "Le magazine d'une petite sœur pour sa grande sœur : editor's note, Proverbes 31, collages, lettre finale et QR code surprise.", badge: "" },
+        { titre: "Birthday Issue", photos: ["images/magazines/couverture-birthday.jpeg", "images/magazines/the-end.jpeg", "images/magazines/pages-interieures.jpeg"], prix: "À partir de 12 000 FCFA", message: "Couverture façon magazine de mode, pages intérieures et lettre finale.", badge: "" },
+        { titre: "Magazine personnalisé", photos: ["images/magazines/vitrine-01.jpg", "images/magazines/vitrine-02.jpg", "images/magazines/magazine-2.jpeg", "images/magazines/magazine-1.jpeg"], prix: "À partir de 12 000 FCFA", message: "12 pages minimum, à composer avec vos photos et vos textes.", badge: "" }
+      ]
+    },
+
+    /* ----------------------------- POLAROIDS --------------------------- */
+    {
+      id: "polaroids",
+      nom: "Polaroids",
+      accroche: "Des petits instants à garder dans la main.",
+      message: "Vos photos imprimées en format polaroid, à offrir seules ou à glisser entre les lettres d'une boîte.",
+      delai: "",
+      tarifs: [
+        { libelle: "Lot de 9 polaroids", prix: "1 200 FCFA" }
+      ],
+      collections: [],
+      articles: [
+        { titre: "Polaroids dans une boîte", photos: ["images/polaroids/en-main-01.jpg", "images/polaroids/boite-polaroids.jpeg"], prix: "1 200 FCFA les 9", message: "Des polaroids glissés entre les lettres roulées : la surprise dans la surprise.", badge: "" }
+      ]
+    }
+  ],
+
+  /* ----------------------------- EMBALLAGES ---------------------------- */
+  /* Photos dans images/emballages/ — laisse prix vide ("") pour ne rien afficher */
+  emballages: {
+    titre: "Nos emballages",
+    accroche: "La touche finale",
+    message: "Un cadeau commence bien avant qu'on l'ouvre. C'est pourquoi nous mettons un soin tout particulier à transmettre vos cadeaux avec beaucoup d'attention : un papier choisi, un ruban noué à la main, un sac délicat… Pour que l'émotion naisse dès le premier regard, et que votre attention se ressente jusque dans les moindres détails.",
+    prix: "",
+    photos: [
+      "images/emballages/paquets-01.jpg",
+      "images/emballages/paquets-02.jpg",
+      "images/emballages/sacs-cadeaux.jpeg"
+    ]
+  }
+};

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace Memory Craft</title>
+<link rel="icon" href="images/logo-carre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF5E6; --surface:#FFFAF1; --surface-2:#FDF5E6; --line:#EADCC7;
+  --or:#BE1220; --or-fonce:#930D18; --texte:#3A1416; --texte-2:#76544E; --texte-3:#9C8580;
+  --vert:#BE1220; --rouge:#BE1220; --sable:#F3E6D2;
+  --serif:'Anton',Impact,sans-serif; --sans:'Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:15.5px;background:var(--bg);color:var(--texte);min-height:100vh}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit}
+a{color:var(--or)}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 80px}
+
+/* Verrou */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.gate-box{width:100%;max-width:380px;text-align:center;background:var(--surface);border-radius:14px;padding:42px 28px;box-shadow:0 10px 40px rgba(58,20,22,.06)}
+.gate-logo{width:220px;height:auto;margin:0 auto 14px}
+.gate-box p{color:var(--texte-2);font-size:14px;margin-bottom:24px;letter-spacing:.2em;text-transform:uppercase}
+.gate-box input{width:100%;padding:14px;border-radius:10px;border:0;background:var(--bg);color:var(--texte);text-align:center;font-size:18px;letter-spacing:.2em}
+.gate-box input:focus{outline:2px solid var(--or)}
+.gate-box button{margin-top:14px;width:100%}
+.err{color:var(--rouge);font-size:13px;min-height:18px;margin-top:10px}
+
+/* Haut de page */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.top-logo{height:40px;width:auto;margin-bottom:14px}
+.hello{font-family:var(--serif);font-size:34px;letter-spacing:.01em;text-transform:uppercase;color:var(--or);line-height:1}
+.date{color:var(--texte-2);font-size:14px;margin-top:8px;text-transform:capitalize}
+.nav{display:flex;gap:4px;background:var(--surface);padding:5px;border-radius:40px}
+.nav button{border:0;background:none;color:var(--texte-2);padding:9px 18px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav button.on{background:var(--or);color:var(--surface)}
+.btn{border:0;border-radius:30px;padding:11px 20px;background:var(--or);color:var(--surface);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.btn:hover:not(:disabled){background:var(--or-fonce)}
+.btn.ghost{background:var(--sable);color:var(--texte)}
+.btn.ghost:hover:not(:disabled){background:var(--line)}
+.btn.small{padding:7px 14px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* Tuiles */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:var(--surface);border-radius:14px;padding:22px 22px 20px}
+.kpi .lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-2)}
+.kpi .val{font-family:var(--serif);font-size:46px;line-height:1.1;margin:10px 0 4px;color:var(--texte);font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:13px;color:var(--texte-3)}
+.kpi .sub b{color:var(--vert);font-weight:600}
+.kpi.hero{background:var(--or)}
+.kpi.hero .lab,.kpi.hero .sub,.kpi.hero .sub b{color:var(--surface)}
+.kpi.hero .val{color:var(--surface)}
+
+.card{background:var(--surface);border-radius:14px;padding:22px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.01em;text-transform:uppercase;color:var(--or);margin-bottom:4px}
+.card .hint{color:var(--texte-3);font-size:13px;margin-bottom:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+
+/* Graphiques */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid line{stroke:#F1E6D6}
+.chart .axis{fill:var(--texte-3);font-size:11px}
+.chart .bar{transition:opacity .2s}
+.chart .hit{fill:transparent}
+.chart .hit:hover + .bar,.chart .bar.hl{opacity:.75}
+.tip{position:absolute;pointer-events:none;background:var(--texte);color:var(--surface);font-size:13px;padding:8px 12px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .15s}
+.tip b{font-size:16px}
+.tbl-toggle{background:none;border:0;color:var(--texte-2);font-size:12px;text-decoration:underline;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:7px 8px}
+tr:nth-child(even) td{background:var(--bg)}
+th{color:var(--texte-3);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Catalogues & top */
+.cat-row{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;padding:10px 0}
+.cat-row .nm{font-size:14.5px;font-weight:500}
+.cat-row .tr{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.cat-row .fl{height:100%;background:var(--or);border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.cat-row .nb{text-align:right;font-variant-numeric:tabular-nums;font-size:14.5px;font-weight:600}
+.cat-row .nb small{display:block;color:var(--texte-3);font-size:11px;font-weight:400}
+.top-item{display:flex;align-items:center;gap:14px;padding:9px 0}
+.rank{font-family:var(--serif);font-size:22px;color:var(--or);width:26px;text-align:center}
+.top-item img{width:46px;height:46px;border-radius:8px;object-fit:cover;background:var(--bg)}
+.top-item .t{flex:1;min-width:0}
+.top-item .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.top-item .t small{color:var(--texte-3)}
+.top-item .c{font-variant-numeric:tabular-nums;font-weight:600;color:var(--or)}
+.empty{color:var(--texte-3);font-size:14px;padding:14px 0}
+
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px;color:var(--texte-2);font-size:13px}
+.switch{display:flex;gap:10px;align-items:center;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--or)}
+.status{padding:12px 16px;border-radius:10px;background:var(--surface);color:var(--rouge);font-size:14px;margin-bottom:14px;display:none}
+
+/* Éditeur */
+.ed-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ed-tabs button{border:0;background:var(--surface);color:var(--texte-2);border-radius:30px;padding:9px 16px;font-weight:500}
+.ed-tabs button.on{background:var(--or);color:var(--surface)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:13px;font-weight:500;color:var(--texte-2)}
+.field input,.field textarea,.field select{background:var(--bg);border:0;border-radius:8px;color:var(--texte);padding:10px 12px;width:100%}
+.field input:focus,.field textarea:focus,.inline input:focus{outline:2px solid var(--or)}
+.field textarea{resize:vertical;min-height:70px}
+.field .alerte{color:var(--or);font-size:12.5px}
+.inline{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
+.inline input{background:var(--bg);border:0;border-radius:8px;color:var(--texte);padding:9px 12px;width:100%}
+.x{border:0;background:var(--sable);color:var(--texte-2);border-radius:8px;padding:0 12px;min-height:38px;font-size:13px}
+.x:hover{color:var(--surface);background:var(--or)}
+.items{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--surface);border-radius:14px;padding:16px}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--bg)}
+.thumbs img:first-child{grid-column:1/-1;aspect-ratio:4/5}
+.thumbs .miss{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;grid-column:1/-1;background:var(--bg);border-radius:6px;color:var(--texte-3);font-size:12px;text-align:center;padding:8px}
+.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.item-grid .full{grid-column:1/-1}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.save-bar{position:sticky;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;background:rgba(255,250,241,.96);backdrop-filter:blur(8px);border-radius:14px;padding:14px 18px;box-shadow:0 8px 30px rgba(58,20,22,.1)}
+.save-bar p{font-size:13px;color:var(--texte-2);max-width:600px}
+.note{font-size:14px;color:var(--texte-2);background:var(--surface);border-radius:14px;padding:16px 18px;margin-bottom:16px;line-height:1.7}
+.note b{color:var(--texte)}
+.note code{background:var(--bg);padding:1px 6px;border-radius:5px;color:var(--or)}
+.gh-box{margin-bottom:16px}
+.gh-box summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gh-box summary::-webkit-details-marker{display:none}
+.gh-etat{font-size:12.5px;font-weight:600;color:var(--texte-2)}
+.gh-etat.ok{color:#2f7d4f}
+.titre-creations{font-family:var(--serif);font-weight:400;font-size:22px;text-transform:uppercase;color:var(--or)}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .row2{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .kpi .val{font-size:36px}
+  .hello{font-size:28px}
+  .item{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:repeat(4,1fr)}
+  .thumbs img:first-child,.thumbs .miss{grid-column:span 2}
+  .item-grid{grid-template-columns:1fr}
+  .inline{grid-template-columns:1fr 1fr!important}
+  .inline .x{grid-column:1/-1}
+  .cat-row{grid-template-columns:100px 1fr 50px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ VERROU ============ -->
+<div id="gate">
+  <form class="gate-box" id="gate-form">
+    <img class="gate-logo" src="images/logo-rouge.png" alt="Memory Craft">
+    <p>Espace privé</p>
+    <input type="password" id="code" placeholder="Code" autocomplete="current-password" autofocus>
+    <button class="btn">Entrer</button>
+    <div class="err" id="gate-err"></div>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <div>
+      <img class="top-logo" src="images/logo-rouge.png" alt="Memory Craft">
+      <div class="hello" id="hello">Bonjour</div>
+      <div class="date" id="today"></div>
+    </div>
+    <div class="nav">
+      <button class="on" data-view="stats">Statistiques</button>
+      <button data-view="editeur">Catalogue</button>
+    </div>
+  </div>
+
+  <!-- ====== STATISTIQUES ====== -->
+  <div id="view-stats">
+    <div class="status" id="status"></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Visites du site</div><div class="val" data-k="visites">–</div><div class="sub" id="sub-visites">&nbsp;</div></div>
+      <div class="kpi"><div class="lab">Personnes différentes</div><div class="val" data-k="visiteurs">–</div><div class="sub">une par téléphone / ordinateur</div></div>
+      <div class="kpi hero"><div class="lab">Commandes lancées</div><div class="val" data-k="commandes">–</div><div class="sub" id="sub-commandes">&nbsp;</div></div>
+      <div class="kpi"><div class="lab">Taux de commande</div><div class="val" data-k="taux">–</div><div class="sub">commandes / personnes</div></div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <h2>Visites par jour</h2>
+        <p class="hint">14 derniers jours</p>
+        <div class="chart" id="chart-visites"></div>
+      </div>
+      <div class="card">
+        <h2>Commandes par jour</h2>
+        <p class="hint">14 derniers jours · clics sur « Commander sur WhatsApp »</p>
+        <div class="chart" id="chart-commandes"></div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <h2>Par catalogue</h2>
+        <p class="hint">Commandes lancées · et nombre d'ouvertures de l'onglet</p>
+        <div id="cats"></div>
+      </div>
+      <div class="card">
+        <h2>Créations préférées</h2>
+        <p class="hint">Classement par commandes lancées</p>
+        <div id="top"></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <label class="switch"><input type="checkbox" id="owner"> Ne pas compter mes propres visites sur cet appareil</label>
+      <span><span id="maj"></span> <button class="btn small ghost" id="refresh">Actualiser</button></span>
+    </div>
+  </div>
+
+  <!-- ====== ÉDITEUR ====== -->
+  <div id="view-editeur" hidden>
+    <div class="note">
+      <b>Mettre à jour le catalogue, même depuis ton téléphone :</b><br>
+      1. Choisis un catalogue, puis ajoute ou modifie tes créations (« Ajouter des photos » ouvre ta galerie).<br>
+      2. Clique sur <b>Publier sur le site</b> : les photos et le catalogue sont envoyés sur GitHub.<br>
+      3. Le site se met à jour tout seul en 1 à 2 minutes.<br>
+      Tes modifications restent en brouillon sur cet appareil tant qu'elles ne sont pas publiées.
+    </div>
+
+    <details class="card gh-box" id="gh-box">
+      <summary><span class="titre-creations">Connexion à GitHub</span> <span class="gh-etat" id="gh-etat"></span></summary>
+      <p class="hint" style="margin-top:10px">À faire une seule fois sur chaque téléphone ou ordinateur. La clé reste uniquement sur cet appareil.</p>
+      <div class="inline" style="grid-template-columns:1fr 1fr">
+        <label class="field">Compte GitHub<input id="gh-owner" placeholder="ex. memorycraft"></label>
+        <label class="field">Nom du dépôt<input id="gh-repo" placeholder="ex. memory-craft"></label>
+      </div>
+      <label class="field">Clé d'accès (commence par github_pat_)<input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" id="gh-save">Enregistrer</button>
+        <button class="btn ghost small" id="gh-forget">Oublier la clé sur cet appareil</button>
+      </div>
+    </details>
+
+    <div class="ed-tabs" id="ed-tabs"></div>
+    <div id="ed-body"></div>
+
+    <div class="save-bar">
+      <p id="ed-state">Aucune modification.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost small" id="ed-reset">Annuler le brouillon</button>
+        <button class="btn ghost small" id="ed-dl">Télécharger catalogue.js</button>
+        <button class="btn" id="ed-pub">Publier sur le site</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="catalogue.js"></script>
+<script src="stats.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- Code d'accès (à changer ici) ----------
+   C'est un simple verrou pour éviter les curieux : les compteurs
+   eux-mêmes ne contiennent aucune donnée personnelle. */
+var CODE = "memory2026";
+
+var S = window.MC_STATS, DATA = window.MEMORY_CRAFT;
+var $ = function(s,r){return (r||document).querySelector(s);};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var nf = new Intl.NumberFormat("fr-FR");
+
+/* ---------- Verrou ---------- */
+function entrer(){
+  $("#gate").remove(); $("#app").hidden=false;
+  try{sessionStorage.setItem("mc_admin","1");}catch(e){}
+  if(localStorage.getItem("mc_owner_set")!=="1"){ S.setProprietaire(true); try{localStorage.setItem("mc_owner_set","1");}catch(e){} }
+  init();
+}
+var gf=$("#gate-form");
+if(gf) gf.addEventListener("submit",function(e){
+  e.preventDefault();
+  if($("#code").value.trim()===CODE) entrer();
+  else { $("#gate-err").textContent="Code incorrect"; $("#code").select(); }
+});
+
+function init(){
+  var h=new Date().getHours();
+  $("#hello").textContent = (h<18 ? "Bonjour" : "Bonsoir");
+  $("#today").textContent = new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+  document.querySelectorAll(".nav button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".nav button").forEach(function(x){x.classList.toggle("on",x===b);});
+      $("#view-stats").hidden = b.dataset.view!=="stats";
+      $("#view-editeur").hidden = b.dataset.view!=="editeur";
+    });
+  });
+
+  var ow=$("#owner"); ow.checked=S.estProprietaire();
+  ow.addEventListener("change",function(){S.setProprietaire(ow.checked);});
+  $("#refresh").addEventListener("click",charger);
+
+  charger();
+  editeur();
+}
+
+/* =================== STATISTIQUES =================== */
+
+function pool(taches, n){
+  var res=new Array(taches.length), i=0;
+  function next(){ if(i>=taches.length) return Promise.resolve(); var k=i++; return taches[k]().then(function(v){res[k]=v;}).then(next); }
+  var w=[]; for(var j=0;j<Math.min(n,taches.length);j++) w.push(next());
+  return Promise.all(w).then(function(){return res;});
+}
+
+function jours(n){
+  var out=[], d=new Date(); d.setHours(12,0,0,0);
+  for(var i=n-1;i>=0;i--){ var x=new Date(d); x.setDate(d.getDate()-i); out.push(x); }
+  return out;
+}
+
+function charger(){
+  var btn=$("#refresh"); btn.disabled=true; btn.textContent="Chargement…";
+  var J=jours(14), cles=["visites","visiteurs","commandes"];
+  J.forEach(function(d){ cles.push("visites-"+S.jour(d)); });
+  J.forEach(function(d){ cles.push("commandes-"+S.jour(d)); });
+  var articles=[];
+  DATA.catalogues.forEach(function(c){
+    cles.push("cmd-"+c.id); cles.push("vues-"+c.id);
+    c.articles.forEach(function(a){ var id=S.articleId(c.id,a.titre); articles.push({cat:c,a:a,cle:"cmd-"+id}); cles.push("cmd-"+id); });
+  });
+
+  pool(cles.map(function(k){return function(){return S.lire(k);};}),6).then(function(vals){
+    var v={}; cles.forEach(function(k,i){v[k]=vals[i];});
+    var echec = vals.every(function(x){return x===null;});
+    var st=$("#status");
+    if(echec){ st.style.display="block"; st.textContent="Le service de statistiques ne répond pas pour le moment (connexion internet ?). Réessaie dans quelques minutes."; }
+    else st.style.display="none";
+    var n=function(k){return v[k]||0;};
+
+    compte($('[data-k="visites"]'), n("visites"));
+    compte($('[data-k="visiteurs"]'), n("visiteurs"));
+    compte($('[data-k="commandes"]'), n("commandes"));
+    var taux = n("visiteurs") ? n("commandes")/n("visiteurs")*100 : 0;
+    compte($('[data-k="taux"]'), taux, taux<10 ? 1 : 0, " %");
+
+    var tj=S.jour(new Date());
+    $("#sub-visites").innerHTML = "<b>+"+nf.format(n("visites-"+tj))+"</b> aujourd'hui";
+    $("#sub-commandes").innerHTML = "<b>+"+nf.format(n("commandes-"+tj))+"</b> aujourd'hui";
+
+    barres($("#chart-visites"), J.map(function(d){return {d:d, v:n("visites-"+S.jour(d))};}), "visite", "#BE1220");
+    barres($("#chart-commandes"), J.map(function(d){return {d:d, v:n("commandes-"+S.jour(d))};}), "commande", "#3A1416");
+
+    // Par catalogue
+    var cats=$("#cats"); cats.innerHTML="";
+    var maxC=Math.max(1,Math.max.apply(null,DATA.catalogues.map(function(c){return n("cmd-"+c.id);})));
+    DATA.catalogues.forEach(function(c){
+      var r=el("div","cat-row");
+      r.appendChild(el("div","nm",c.nom));
+      var tr=el("div","tr"), fl=el("div","fl"); tr.appendChild(fl); r.appendChild(tr);
+      var nb=el("div","nb",nf.format(n("cmd-"+c.id))); nb.appendChild(el("small",null,nf.format(n("vues-"+c.id))+" vues")); r.appendChild(nb);
+      cats.appendChild(r);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ fl.style.width=(n("cmd-"+c.id)/maxC*100)+"%"; }); });
+    });
+
+    // Top créations
+    var top=$("#top"); top.innerHTML="";
+    var classes=articles.map(function(x){return {x:x,v:n(x.cle)};}).filter(function(o){return o.v>0;}).sort(function(a,b){return b.v-a.v;}).slice(0,6);
+    if(!classes.length) top.appendChild(el("p","empty","Aucune commande lancée pour l'instant. Le classement apparaîtra dès la première."));
+    classes.forEach(function(o,i){
+      var it=el("div","top-item");
+      it.appendChild(el("div","rank",String(i+1)));
+      var im=el("img"); im.src=o.x.a.photos[0]; im.alt=""; it.appendChild(im);
+      var t=el("div","t"); t.appendChild(el("div",null,o.x.a.titre)); t.appendChild(el("small",null,o.x.cat.nom)); it.appendChild(t);
+      it.appendChild(el("div","c",nf.format(o.v)));
+      top.appendChild(it);
+    });
+
+    $("#maj").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  }).finally(function(){ btn.disabled=false; btn.textContent="Actualiser"; });
+}
+
+/* Compteur animé */
+function compte(node, cible, dec, suffixe){
+  dec=dec||0; suffixe=suffixe||"";
+  var debut=performance.now(), dur=1400;
+  var fmt=new Intl.NumberFormat("fr-FR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  function step(t){
+    var p=Math.min(1,(t-debut)/dur), e=1-Math.pow(1-p,4);
+    node.textContent=fmt.format(cible*e)+suffixe;
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* Diagramme en barres (une seule série) */
+function barres(box, data, unite, couleur){
+  box.innerHTML="";
+  var W=560,H=220,pl=30,pr=6,pt=10,pb=26, iw=W-pl-pr, ih=H-pt-pb;
+  var max=Math.max.apply(null,data.map(function(d){return d.v;}));
+  var pas = max<=4 ? 1 : Math.ceil(max/4);
+  var top = Math.max(pas*4, 4);
+  var NS="http://www.w3.org/2000/svg";
+  function s(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  var svg=s("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":unite+"s par jour, 14 derniers jours"});
+  var g=s("g",{"class":"grid"});
+  for(var y=0;y<=top;y+=pas){
+    var yy=pt+ih-(y/top)*ih;
+    g.appendChild(s("line",{x1:pl,x2:W-pr,y1:yy,y2:yy}));
+    var tx=s("text",{x:pl-8,y:yy+4,"text-anchor":"end","class":"axis"}); tx.textContent=y; g.appendChild(tx);
+  }
+  svg.appendChild(g);
+  var bw=iw/data.length, gap=Math.max(2,bw*.28), w=bw-gap;
+  var tip=el("div","tip");
+  data.forEach(function(d,i){
+    var x=pl+i*bw+gap/2, h=(d.v/top)*ih, y=pt+ih-h, r=Math.min(4,w/2,h);
+    var path = h>0
+      ? "M"+x+","+(pt+ih)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(pt+ih)+"Z"
+      : "M"+x+","+(pt+ih)+"h"+w;
+    var hit=s("rect",{x:pl+i*bw,y:pt,width:bw,height:ih,"class":"hit"});
+    var bar=s("path",{d:path,fill:couleur,"class":"bar"});
+    if(h<=0) { bar.setAttribute("stroke","#EADCC7"); bar.setAttribute("stroke-width","2"); }
+    var label=d.d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+    function show(){
+      bar.classList.add("hl");
+      tip.innerHTML="<b>"+nf.format(d.v)+"</b> "+unite+(d.v>1?"s":"")+"<br>"+label;
+      var rb=box.getBoundingClientRect(), sc=rb.width/W;
+      tip.style.left=((x+w/2)*sc)+"px"; tip.style.top=(Math.min(y,pt+ih-4)*sc)+"px"; tip.style.opacity=1;
+    }
+    function hide(){ bar.classList.remove("hl"); tip.style.opacity=0; }
+    hit.addEventListener("mouseenter",show); hit.addEventListener("mouseleave",hide);
+    hit.addEventListener("touchstart",show,{passive:true});
+    svg.appendChild(hit); svg.appendChild(bar);
+    if(i%2===(data.length-1)%2){
+      var t=s("text",{x:x+w/2,y:H-8,"text-anchor":"middle","class":"axis"});
+      t.textContent = i===data.length-1 ? "auj." : d.d.getDate();
+      svg.appendChild(t);
+    }
+  });
+  box.appendChild(svg); box.appendChild(tip);
+
+  // Vue tableau
+  var tg=el("button","tbl-toggle","Voir en tableau"), tb=el("table"); tb.hidden=true;
+  var thead=el("tr"); thead.appendChild(el("th",null,"Jour")); var th=el("th","n",unite.charAt(0).toUpperCase()+unite.slice(1)+"s"); thead.appendChild(th); tb.appendChild(thead);
+  data.slice().reverse().forEach(function(d){ var tr=el("tr"); tr.appendChild(el("td",null,d.d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))); tr.appendChild(el("td","n",nf.format(d.v))); tb.appendChild(tr); });
+  tg.addEventListener("click",function(){ tb.hidden=!tb.hidden; tg.textContent=tb.hidden?"Voir en tableau":"Masquer le tableau"; });
+  box.appendChild(tg); box.appendChild(tb);
+}
+
+/* =================== ÉDITEUR DE CATALOGUE =================== */
+
+var brouillon, courant=0, apercus={}, fichiers={}; // photos choisies mais pas encore publiées : chemin -> aperçu / fichier
+
+function cloneData(){ return JSON.parse(JSON.stringify({whatsapp:DATA.whatsapp,catalogues:DATA.catalogues,emballages:DATA.emballages||{titre:"Nos emballages",accroche:"",message:"",prix:"",photos:[]}})); }
+function sauver(){
+  try{ localStorage.setItem("mc_brouillon",JSON.stringify(brouillon)); }catch(e){}
+  $("#ed-state").textContent="Brouillon enregistré sur cet appareil. Clique « Publier sur le site » quand tu es prête.";
+}
+
+function editeur(){
+  try{ var b=localStorage.getItem("mc_brouillon"); brouillon=b?JSON.parse(b):cloneData(); }catch(e){ brouillon=cloneData(); }
+  /* le brouillon déjà en ligne n'est plus un brouillon */
+  if(JSON.stringify(brouillon)===JSON.stringify(cloneData())){ try{localStorage.removeItem("mc_brouillon");}catch(e){} }
+  else if(localStorage.getItem("mc_brouillon")) $("#ed-state").textContent="Brouillon en cours (pas encore publié, ou publication en cours de mise en ligne).";
+  $("#ed-dl").addEventListener("click",telecharger);
+  $("#ed-pub").addEventListener("click",publier);
+  initGithub();
+  $("#ed-reset").addEventListener("click",function(){
+    if(!confirm("Effacer le brouillon et revenir au catalogue actuellement en ligne ?")) return;
+    try{localStorage.removeItem("mc_brouillon");}catch(e){}
+    brouillon=cloneData(); courant=0; $("#ed-state").textContent="Aucune modification."; rendre();
+  });
+  rendre();
+}
+
+function rendre(){
+  var tabs=$("#ed-tabs"); tabs.innerHTML="";
+  brouillon.catalogues.forEach(function(c,i){
+    var b=el("button",i===courant?"on":"",c.nom+" ("+c.articles.length+")");
+    b.addEventListener("click",function(){courant=i;rendre();});
+    tabs.appendChild(b);
+  });
+  var add=el("button",null,"+ Nouveau catalogue");
+  add.addEventListener("click",function(){
+    var nom=prompt("Nom du nouveau catalogue (ex. Mugs personnalisés) :"); if(!nom) return;
+    var id=S.slug(nom);
+    if(brouillon.catalogues.some(function(c){return c.id===id;})){ alert("Ce catalogue existe déjà."); return; }
+    brouillon.catalogues.push({id:id,nom:nom,accroche:"",message:"",delai:"",tarifs:[],collections:[],articles:[]});
+    courant=brouillon.catalogues.length-1; sauver(); rendre();
+  });
+  tabs.appendChild(add);
+  var eb=el("button",courant==="emb"?"on":"","Emballages ("+((brouillon.emballages&&brouillon.emballages.photos.length)||0)+")");
+  eb.addEventListener("click",function(){courant="emb";rendre();});
+  tabs.insertBefore(eb,add);
+
+  var body=$("#ed-body"); body.innerHTML="";
+  if(courant==="emb"){ rendreEmballages(body); return; }
+  var c=brouillon.catalogues[courant];
+  if(!c) return;
+
+  var info=el("div","card"); info.style.marginBottom="14px";
+  info.appendChild(el("h2",null,"Présentation du catalogue"));
+  info.appendChild(el("p","hint","Dossier photos : images/"+c.id+"/"));
+  info.appendChild(champ("Nom",c,"nom"));
+  info.appendChild(champ("Phrase d'accroche (sous le titre)",c,"accroche"));
+  info.appendChild(champ("Texte du chapitre",c,"message",true));
+  info.appendChild(champ("Délai (affiché dans le chapitre et le formulaire de commande)",c,"delai"));
+  info.appendChild(champ("Phrase sur la couverture (mode magazine : 1re photo = couverture, les suivantes = pages). Laisser vide sinon.",c,"invitation"));
+
+  if(!c.collections) c.collections=[];
+  info.appendChild(el("p","hint","Collections : une galerie par collection (ex. Format A5 / Format A4). Laisse vide pour une seule galerie."));
+  c.collections.forEach(function(k,i){
+    var r=el("div","inline"); r.style.gridTemplateColumns="1fr 1fr 2fr auto";
+    r.appendChild(input(k,"titre","Titre (ex. Format A5)"));
+    r.appendChild(input(k,"prix","Prix"));
+    r.appendChild(input(k,"texte","Petit texte"));
+    var x=el("button","x","Retirer"); x.addEventListener("click",function(){
+      if(!confirm("Retirer la collection « "+k.titre+" » ? Ses créations restent dans le catalogue.")) return;
+      c.collections.splice(i,1); sauver(); rendre();
+    });
+    r.appendChild(x); info.appendChild(r);
+  });
+  var ac=el("button","btn ghost small","+ Ajouter une collection"); ac.style.marginBottom="18px";
+  ac.addEventListener("click",function(){
+    var t=prompt("Nom de la collection (ex. Format A3) :"); if(!t) return;
+    var id=S.slug(t); if(c.collections.some(function(k){return k.id===id;})) id+="-"+Date.now().toString(36);
+    c.collections.push({id:id,titre:t,prix:"",texte:""}); sauver(); rendre();
+  });
+  info.appendChild(ac);
+
+  info.appendChild(el("p","hint","Tarifs affichés"));
+  c.tarifs.forEach(function(t,i){
+    var r=el("div","inline");
+    r.appendChild(input(t,"libelle","Libellé"));
+    r.appendChild(input(t,"prix","Prix"));
+    var x=el("button","x","Retirer"); x.addEventListener("click",function(){c.tarifs.splice(i,1);sauver();rendre();});
+    r.appendChild(x); info.appendChild(r);
+  });
+  var at=el("button","btn ghost small","+ Ajouter un tarif");
+  at.addEventListener("click",function(){c.tarifs.push({libelle:"",prix:""});sauver();rendre();});
+  info.appendChild(at);
+  if(c.articles.length===0 && brouillon.catalogues.length>1){
+    var del=el("button","btn ghost small","Supprimer ce catalogue vide"); del.style.marginLeft="8px";
+    del.addEventListener("click",function(){ brouillon.catalogues.splice(courant,1); courant=0; sauver(); rendre(); });
+    info.appendChild(del);
+  }
+  body.appendChild(info);
+
+  var head=el("div"); head.style.cssText="display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;gap:10px;flex-wrap:wrap";
+  head.appendChild(el("h2","titre-creations","Créations"));
+  var aa=el("button","btn small","+ Ajouter une création");
+  aa.addEventListener("click",function(){ c.articles.unshift({titre:"Nouvelle création",photos:[],prix:"",message:"",badge:"Nouveau"}); sauver(); rendre(); });
+  head.appendChild(aa); body.appendChild(head);
+
+  var list=el("div","items");
+  c.articles.forEach(function(a,i){
+    var it=el("div","item");
+    var th=el("div","thumbs");
+    if(!a.photos.length) th.appendChild(el("div","miss","Pas encore de photo"));
+    a.photos.forEach(function(p){
+      var im=el("img"); im.alt=""; im.src=apercus[p]||p;
+      im.onerror=function(){ var m=el("div","miss","Introuvable : "+p+"\n(copie la photo dans ce dossier)"); im.replaceWith(m); };
+      th.appendChild(im);
+    });
+    it.appendChild(th);
+
+    var g=el("div","item-grid");
+    g.appendChild(champ("Titre",a,"titre"));
+    g.appendChild(champ(c.collections&&c.collections.length?"Prix (vide = prix de la collection)":"Prix",a,"prix"));
+    var m=champ("Message / description",a,"message",true); m.classList.add("full"); g.appendChild(m);
+    if(c.collections && c.collections.length){
+      var lc=el("label","field"); lc.appendChild(document.createTextNode("Collection (galerie)"));
+      var sel=el("select"); 
+      var o0=el("option",null,"— choisir —"); o0.value=""; sel.appendChild(o0);
+      c.collections.forEach(function(k){ var o=el("option",null,k.titre+(k.prix?" · "+k.prix:"")); o.value=k.id; sel.appendChild(o); });
+      sel.value=a.collection||"";
+      sel.addEventListener("change",function(){ a.collection=sel.value; sauver(); });
+      lc.appendChild(sel); g.appendChild(lc);
+      if(!a.collection) lc.appendChild(el("span","alerte","Sans collection, cette création n'apparaît pas sur le site."));
+    }
+
+    var ph=el("label","field"); ph.appendChild(document.createTextNode("Photos (une par ligne, la 1re est la photo principale)"));
+    var ta=el("textarea"); ta.value=a.photos.join("\n"); ta.rows=Math.max(2,a.photos.length);
+    ta.addEventListener("change",function(){ a.photos=ta.value.split("\n").map(function(s){return s.trim();}).filter(Boolean); sauver(); rendre(); });
+    ph.appendChild(ta); g.appendChild(ph);
+
+    var act=el("div","item-actions full");
+    var fb=el("label","btn ghost small file-btn","Ajouter des photos");
+    var fi=el("input"); fi.type="file"; fi.accept="image/*"; fi.multiple=true;
+    fi.addEventListener("change",function(){ ajouterFichiers(fi.files,c.id,a.photos); });
+    fb.appendChild(fi); act.appendChild(fb);
+    if(i>0){ var up=el("button","btn ghost small","Monter"); up.addEventListener("click",function(){ c.articles.splice(i-1,0,c.articles.splice(i,1)[0]); sauver(); rendre(); }); act.appendChild(up); }
+    if(i<c.articles.length-1){ var dn=el("button","btn ghost small","Descendre"); dn.addEventListener("click",function(){ c.articles.splice(i+1,0,c.articles.splice(i,1)[0]); sauver(); rendre(); }); act.appendChild(dn); }
+    var rm=el("button","x","Supprimer");
+    rm.addEventListener("click",function(){ if(confirm("Supprimer « "+a.titre+" » du catalogue ?")){ c.articles.splice(i,1); sauver(); rendre(); } });
+    act.appendChild(rm);
+    g.appendChild(act);
+    it.appendChild(g);
+    list.appendChild(it);
+  });
+  body.appendChild(list);
+}
+
+function rendreEmballages(body){
+  if(!brouillon.emballages) brouillon.emballages={titre:"Nos emballages",accroche:"",message:"",prix:"",photos:[]};
+  var e=brouillon.emballages;
+  var box=el("div","card");
+  box.appendChild(el("h2",null,"Section emballages"));
+  box.appendChild(el("p","hint","Dossier photos : images/emballages/ · La section n'apparaît sur le site que s'il y a au moins une photo."));
+  box.appendChild(champ("Petit titre au-dessus",e,"accroche"));
+  box.appendChild(champ("Titre",e,"titre"));
+  box.appendChild(champ("Message",e,"message",true));
+  box.appendChild(champ("Prix (laisser vide pour ne rien afficher)",e,"prix"));
+
+  var th=el("div","thumbs"); th.style.cssText="grid-template-columns:repeat(auto-fill,minmax(90px,1fr));margin:8px 0 14px";
+  e.photos.forEach(function(p,i){
+    var w=el("div"); w.style.position="relative";
+    var im=el("img"); im.src=apercus[p]||p; im.alt=""; im.style.cssText="aspect-ratio:3/4;grid-column:auto";
+    im.onerror=function(){ im.replaceWith(el("div","miss","Introuvable : "+p)); };
+    var x=el("button","x","Retirer"); x.style.cssText="position:absolute;top:4px;right:4px;min-height:24px;padding:0 8px;font-size:11px";
+    x.addEventListener("click",function(){ e.photos.splice(i,1); sauver(); rendre(); });
+    w.appendChild(im); w.appendChild(x); th.appendChild(w);
+  });
+  box.appendChild(th);
+
+  var fb=el("label","btn ghost small file-btn","Ajouter des photos");
+  var fi=el("input"); fi.type="file"; fi.accept="image/*"; fi.multiple=true;
+  fi.addEventListener("change",function(){ ajouterFichiers(fi.files,"emballages",e.photos); });
+  fb.appendChild(fi); box.appendChild(fb);
+  body.appendChild(box);
+}
+
+function champ(label,obj,cle,multi){
+  var l=el("label","field"); l.appendChild(document.createTextNode(label));
+  var i=el(multi?"textarea":"input"); i.value=obj[cle]||"";
+  i.addEventListener("input",function(){ obj[cle]=i.value; sauver(); });
+  if(cle==="nom"||cle==="titre") i.addEventListener("change",function(){ rendre(); });
+  l.appendChild(i); return l;
+}
+function input(obj,cle,ph){
+  var i=el("input"); i.value=obj[cle]||""; i.placeholder=ph;
+  i.addEventListener("input",function(){obj[cle]=i.value;sauver();});
+  return i;
+}
+
+function verifierVides(action){
+  var vides=[];
+  brouillon.catalogues.forEach(function(c){ c.articles.forEach(function(a){ if(!a.photos.length) vides.push(c.nom+" › "+a.titre); }); });
+  return !vides.length || confirm("Ces créations n'ont pas de photo :\n- "+vides.join("\n- ")+"\n\n"+action+" quand même ?");
+}
+function texteCatalogue(){
+  return "/* =====================================================================\n"+
+    "   CATALOGUE MEMORY CRAFT : généré depuis admin.html le "+new Date().toLocaleString("fr-FR")+"\n"+
+    "   Photos : images/<catalogue>/  ·  Modifiable aussi à la main.\n"+
+    "   ===================================================================== */\n\n"+
+    "window.MEMORY_CRAFT = "+JSON.stringify(brouillon,null,2)+";\n";
+}
+
+/* ---------- Photos ajoutées depuis l'appareil ---------- */
+function ajouterFichiers(liste,dossier,photos){
+  var enLigne=!!ghConfig().token, n=0;
+  Array.prototype.forEach.call(liste,function(f){
+    var base=S.slug(f.name.replace(/\.[^.]+$/,"")).slice(0,40);
+    var chemin= enLigne ? "images/"+dossier+"/"+base+"-"+Date.now().toString(36)+(n++)+".jpg" : "images/"+dossier+"/"+f.name;
+    apercus[chemin]=URL.createObjectURL(f);
+    fichiers[chemin]=f;
+    if(photos.indexOf(chemin)<0) photos.push(chemin);
+  });
+  sauver(); rendre();
+  if(enLigne) $("#ed-state").textContent="Photos prêtes. Clique « Publier sur le site » pour les mettre en ligne (sans fermer cette page).";
+  else alert("Pour publier depuis cet appareil, remplis d'abord « Connexion à GitHub ». Sinon, copie ces photos dans le dossier images/"+dossier+"/ du site.");
+}
+
+/* ---------- Publication sur GitHub ---------- */
+function ghConfig(){ try{ return JSON.parse(localStorage.getItem("mc_gh"))||{}; }catch(e){ return {}; } }
+function initGithub(){
+  var c=ghConfig();
+  var h=location.hostname, m=h.match(/^([^.]+)\.github\.io$/i);
+  if(m && !c.owner){ c.owner=m[1]; var seg=location.pathname.split("/").filter(Boolean)[0]; c.repo=(seg && !/\.html$/.test(seg)) ? seg : h; }
+  $("#gh-owner").value=c.owner||""; $("#gh-repo").value=c.repo||""; $("#gh-token").value=c.token||"";
+  majEtatGithub();
+  if(!c.token) $("#gh-box").open=true;
+  $("#gh-save").addEventListener("click",function(){
+    var n={owner:$("#gh-owner").value.trim(),repo:$("#gh-repo").value.trim(),token:$("#gh-token").value.trim(),branch:"main"};
+    if(!n.owner||!n.repo||!n.token){ alert("Remplis les trois champs."); return; }
+    try{ localStorage.setItem("mc_gh",JSON.stringify(n)); }catch(e){}
+    majEtatGithub(); $("#gh-box").open=false;
+  });
+  $("#gh-forget").addEventListener("click",function(){
+    var c=ghConfig(); delete c.token; try{ localStorage.setItem("mc_gh",JSON.stringify(c)); }catch(e){}
+    $("#gh-token").value=""; majEtatGithub();
+  });
+}
+function majEtatGithub(){
+  var c=ghConfig(), e=$("#gh-etat");
+  e.textContent = c.token ? "Connectée à "+c.owner+"/"+c.repo : "Pas encore connectée";
+  e.classList.toggle("ok",!!c.token);
+}
+function ghUrl(c,chemin){
+  return "https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/"+chemin.split("/").map(encodeURIComponent).join("/");
+}
+function ghErreur(r){
+  var m={401:"Clé d'accès refusée (expirée ou mal copiée).",403:"La clé n'a pas le droit d'écrire dans ce dépôt (permission « Contents : Read and write »).",404:"Dépôt introuvable : vérifie le compte et le nom du dépôt.",409:"GitHub était occupé, réessaie dans un instant.",422:"GitHub a refusé le fichier."};
+  return new Error(m[r.status]||("Erreur GitHub "+r.status));
+}
+function envoyer(c,chemin,b64,message){
+  var h={"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json"};
+  return fetch(ghUrl(c,chemin)+"?ref="+encodeURIComponent(c.branch||"main"),{headers:h,cache:"no-store"})
+    .then(function(r){ if(r.status===404) return null; if(!r.ok) throw ghErreur(r); return r.json(); })
+    .then(function(ex){
+      var corps={message:message,content:b64,branch:c.branch||"main"};
+      if(ex && ex.sha) corps.sha=ex.sha;
+      return fetch(ghUrl(c,chemin),{method:"PUT",headers:h,body:JSON.stringify(corps)});
+    })
+    .then(function(r){ if(!r.ok) throw ghErreur(r); return r.json(); });
+}
+function compresser(f){
+  return new Promise(function(ok,ko){
+    var img=new Image();
+    img.onload=function(){
+      var k=Math.min(1,1600/Math.max(img.width,img.height)), cv=document.createElement("canvas");
+      cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      cv.toBlob(function(b){ b?ok(b):ko(new Error("Photo illisible : "+f.name)); },"image/jpeg",0.82);
+    };
+    img.onerror=function(){ ko(new Error("Photo illisible : "+f.name)); };
+    img.src=URL.createObjectURL(f);
+  });
+}
+function base64Blob(b){
+  return new Promise(function(ok,ko){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(",")[1]); }; r.onerror=ko; r.readAsDataURL(b); });
+}
+function base64Texte(t){
+  var octets=new TextEncoder().encode(t), bin="";
+  for(var i=0;i<octets.length;i+=0x8000) bin+=String.fromCharCode.apply(null,octets.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function publier(){
+  var c=ghConfig();
+  if(!c.token){ $("#gh-box").open=true; $("#gh-box").scrollIntoView({behavior:"smooth"}); alert("Remplis d'abord « Connexion à GitHub »."); return; }
+  if(!verifierVides("Publier")) return;
+  var utilisees={};
+  brouillon.catalogues.forEach(function(k){ k.articles.forEach(function(a){ a.photos.forEach(function(p){ utilisees[p]=1; }); }); });
+  ((brouillon.emballages&&brouillon.emballages.photos)||[]).forEach(function(p){ utilisees[p]=1; });
+  var aEnvoyer=Object.keys(fichiers).filter(function(p){ return utilisees[p]; });
+  var btn=$("#ed-pub"), etat=$("#ed-state");
+  btn.disabled=true; btn.textContent="Publication…";
+  var chaine=Promise.resolve(), fait=0;
+  aEnvoyer.forEach(function(chemin){
+    chaine=chaine.then(function(){
+      etat.textContent="Envoi des photos : "+(fait+1)+" / "+aEnvoyer.length+"…";
+      return compresser(fichiers[chemin]).then(base64Blob).then(function(b64){ return envoyer(c,chemin,b64,"Photo ajoutée depuis l'espace privé"); })
+        .then(function(){ delete fichiers[chemin]; fait++; });
+    });
+  });
+  chaine.then(function(){
+    etat.textContent="Mise à jour du catalogue…";
+    return envoyer(c,"catalogue.js",base64Texte(texteCatalogue()),"Catalogue mis à jour depuis l'espace privé");
+  }).then(function(){
+    etat.textContent="Publié. Le site se met à jour d'ici 1 à 2 minutes : recharge-le ensuite pour voir tes changements.";
+  }).catch(function(err){
+    etat.textContent="La publication n'a pas abouti : "+err.message+" Rien n'est perdu, tu peux réessayer.";
+  }).then(function(){ btn.disabled=false; btn.textContent="Publier sur le site"; });
+}
+
+function telecharger(){
+  if(!verifierVides("Télécharger")) return;
+  var txt=texteCatalogue();
+  var blob=new Blob([txt],{type:"text/javascript"}), a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="catalogue.js"; document.body.appendChild(a); a.click(); a.remove();
+  $("#ed-state").textContent="Fichier téléchargé. Remplace catalogue.js sur le site, puis clique « Annuler le brouillon » une fois en ligne.";
+}
+
+try{ if(sessionStorage.getItem("mc_admin")==="1"){ entrer(); } }catch(e){}
+})();
+</script>
+</body>
+</html>
