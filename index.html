@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/logo-rouge.png" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
     <script>try{if(sessionStorage.getItem("mc_intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
 </head>
@@ -111,17 +112,15 @@
 
             <form class="m-form" id="m-form">
                 <p class="m-form-titre">Votre commande</p>
-                <label>Occasion
-                    <select id="f-occasion">
-                        <option value="">Choisir…</option>
-                        <option>Anniversaire</option>
-                        <option>Saint-Valentin</option>
-                        <option>Fête des mères / pères</option>
-                        <option>Mariage / fiançailles</option>
-                        <option>Remise de diplôme</option>
-                        <option>Juste pour faire plaisir</option>
-                    </select>
-                </label>
+                <fieldset class="m-occasions">
+                    <legend>Occasion</legend>
+                    <label><input type="radio" name="occasion" value="Anniversaire"><span>Anniversaire</span></label>
+                    <label><input type="radio" name="occasion" value="Saint-Valentin"><span>Saint-Valentin</span></label>
+                    <label><input type="radio" name="occasion" value="Fête des mères / pères"><span>Fête des mères / pères</span></label>
+                    <label><input type="radio" name="occasion" value="Mariage / fiançailles"><span>Mariage / fiançailles</span></label>
+                    <label><input type="radio" name="occasion" value="Remise de diplôme"><span>Remise de diplôme</span></label>
+                    <label><input type="radio" name="occasion" value="Juste pour faire plaisir"><span>Juste pour faire plaisir</span></label>
+                </fieldset>
                 <label>Date d’anniversaire
                     <input type="date" id="f-date">
                 </label>

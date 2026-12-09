@@ -17,6 +17,15 @@
     return e;
   }
 
+  /* Miniature légère (images/mini/...) pour la galerie ; si elle manque, on reprend la grande photo */
+  function versMini(p) { return /^images\/(?!mini\/)/.test(p) ? p.replace(/^images\//, "images/mini/") : p; }
+  function miniature(im, p) {
+    var m = versMini(p);
+    if (m !== p) im.onerror = function () { im.onerror = null; im.src = p; };
+    im.decoding = "async";
+    im.src = m;
+  }
+
   if (STATS) STATS.compterVisite();
   $("#annee").textContent = new Date().getFullYear();
 
@@ -73,7 +82,7 @@
       c.style.setProperty("--i", i);
       if (it.titre) c.setAttribute("aria-label", it.titre + (it.prix ? ", " + it.prix : ""));
       var ph = el("div", "g-photo");
-      var im = el("img"); im.src = it.img; im.alt = it.titre || ""; im.loading = "lazy"; im.draggable = false;
+      var im = el("img"); im.loading = "lazy"; im.alt = it.titre || ""; im.draggable = false; miniature(im, it.img);
       ph.appendChild(im);
       if (it.invitation) {
         ph.classList.add("avec-invitation");
@@ -275,7 +284,7 @@
     a.photos.forEach(function (p, i) {
       var b = el("button", "thumb"); b.type = "button";
       b.setAttribute("aria-label", o.mode === "pages" ? (i === 0 ? "Couverture" : "Page " + (i + 1)) : "Photo " + (i + 1));
-      var im = el("img"); im.src = p; im.alt = ""; b.appendChild(im);
+      var im = el("img"); im.alt = ""; miniature(im, p); b.appendChild(im);
       if (o.mode === "pages") b.appendChild(el("span", null, i === 0 ? "Couverture" : String(i + 1)));
       b.addEventListener("click", function () { photo(i); });
       thumbs.appendChild(b);
@@ -297,8 +306,19 @@
   function photo(i) {
     var n = cur.art.photos.length;
     idx = (i + n) % n;
+    var art = cur.art, ici = idx, src = art.photos[idx];
     mImg.classList.remove("in"); void mImg.offsetWidth;
-    mImg.src = cur.art.photos[idx]; mImg.alt = cur.art.titre;
+    mImg.alt = art.titre;
+    /* 1. la miniature (déjà chargée) s'affiche tout de suite ;
+       2. la photo nette la remplace dès qu'elle est arrivée ;
+       3. ensuite seulement, on prépare la page suivante et la précédente */
+    var nette = new Image();
+    nette.onload = function () {
+      if (cur && cur.art === art && idx === ici) { mImg.onerror = null; mImg.src = src; }
+      if (n > 1) [ici + 1, ici - 1].forEach(function (k) { new Image().src = art.photos[(k + n) % n]; });
+    };
+    nette.src = src;
+    if (!nette.complete) miniature(mImg, src); else { mImg.onerror = null; mImg.src = src; }
     mImg.classList.add("in");
     var lib = "";
     if (n > 1) lib = cur.mode === "pages" ? (idx === 0 ? "Couverture" : "Page " + (idx + 1)) + " · " + (idx + 1) + " / " + n : (idx + 1) + " / " + n;
@@ -332,7 +352,7 @@
     e.preventDefault();
     if (!cur || cur.mode === "vue") return;
     var a = cur.art, cat = cur.cat, col = cur.col;
-    var occ = $("#f-occasion").value, date = $("#f-date").value;
+    var occ = ($("#m-form input[name=occasion]:checked") || {}).value || "", date = $("#f-date").value;
     var prix = a.prix || (col && col.prix) || "";
     var lignes = ["Bonjour Memory Craft,", "Je souhaite commander : " + a.titre + " (" + cat.nom + (col ? ", " + col.titre : "") + ")"];
     if (prix) lignes.push("Prix indiqué : " + prix);
