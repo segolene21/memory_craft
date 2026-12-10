@@ -8,7 +8,18 @@
 window.MC_STATS = (function () {
 
   var API = "https://abacus.jasoncameron.dev";
-  var NS  = "memorycraft-bj-site";   // ne pas changer, sinon les compteurs repartent à zéro
+  var NS  = "memorycraft-bj-lancement";   // ne pas changer, sinon les compteurs repartent à zéro
+                                          // (remis à zéro le 10/12/2026, avant le partage du lien)
+
+  /* On ne compte que le vrai site en ligne : pas le fichier ouvert sur l'ordinateur,
+     pas l'ancienne adresse .../Projet, pas les robots. */
+  function vraiSite() {
+    return location.hostname === "segolene21.github.io" && /^\/memory_craft(\/|$)/i.test(location.pathname);
+  }
+  function robot() {
+    var ua = navigator.userAgent || "";
+    return !!navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp/i.test(ua);
+  }
 
   function slug(txt) {
     var s = String(txt).toLowerCase()
@@ -33,7 +44,7 @@ window.MC_STATS = (function () {
   }
 
   function hit(cle) {
-    if (estProprietaire()) return;
+    if (estProprietaire() || !vraiSite() || robot()) return;
     try { fetch(API + "/hit/" + NS + "/" + slug(cle), { keepalive: true }).catch(function () {}); } catch (e) {}
   }
 
@@ -80,6 +91,19 @@ window.MC_STATS = (function () {
   }
 
   function articleId(catalogueId, titre) { return slug(catalogueId + "-" + titre); }
+
+  /* Lien « c'est moi » : .../memory_craft/?moi  (et ?pasmoi pour annuler) */
+  (function () {
+    var q = location.search, oui = /[?&]moi(=|&|$)/.test(q), non = /[?&]pasmoi(=|&|$)/.test(q);
+    if (!oui && !non) return;
+    var s = store("local");
+    try { if (s) { oui ? s.setItem("mc_owner", "1") : s.removeItem("mc_owner"); } } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    setTimeout(function () {
+      alert(oui ? "C'est noté : tes visites sur cet appareil ne seront plus comptées dans les statistiques."
+                : "C'est noté : les visites de cet appareil sont de nouveau comptées.");
+    }, 300);
+  })();
 
   return {
     slug: slug, jour: jour, lire: lire, articleId: articleId,
