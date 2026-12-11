@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 11/12/2026 05:04:39
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 11/12/2026 05:05:02
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
