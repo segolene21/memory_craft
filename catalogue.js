@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 09/12/2026 16:28:12
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 11/12/2026 05:04:39
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -59,6 +59,16 @@ window.MEMORY_CRAFT = {
           "collection": "a5"
         },
         {
+          "titre": "Portrait élégant",
+          "collection": "a5",
+          "photos": [
+            "images/cadres/portrait-blanc.jpeg"
+          ],
+          "prix": "",
+          "message": "Une seule photo, sublimée dans un cadre blanc et cuivre.",
+          "badge": ""
+        },
+        {
           "titre": "Collage aesthetic ",
           "photos": [
             "images/cadres/img_5080-mxg8jmth0.jpg"
@@ -97,16 +107,6 @@ window.MEMORY_CRAFT = {
           "message": "",
           "badge": "Nouveau",
           "collection": "a4"
-        },
-        {
-          "titre": "Portrait élégant",
-          "collection": "a5",
-          "photos": [
-            "images/cadres/portrait-blanc.jpeg"
-          ],
-          "prix": "",
-          "message": "Une seule photo, sublimée dans un cadre blanc et cuivre.",
-          "badge": ""
         },
         {
           "titre": "Création sur mesure",
