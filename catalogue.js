@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 21:26:32
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 21:29:27
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -315,7 +315,8 @@ window.MEMORY_CRAFT = {
           "titre": "Boîte écrin rouge",
           "photos": [
             "images/boites/boite-rouge.jpeg",
-            "images/boites/img_0778-mxldhbbh0.jpg"
+            "images/boites/img_0778-mxldhbbh0.jpg",
+            "images/boites/img_7030-mxmar6jp0.jpg"
           ],
           "prix": "À partir de 12 500 FCFA",
           "message": "Un écrin rouge rempli de lettres nouées de bleu nuit.",
