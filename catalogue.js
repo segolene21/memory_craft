@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 21:29:27
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 23:15:31
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -80,7 +80,7 @@ window.MEMORY_CRAFT = {
           "collection": "a4"
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "Creation Pamela",
           "photos": [
             "images/cadres/temp_image_120028c5-ea44-4c72-8175-3f583-mxlcx4mw0.jpg"
           ],
@@ -286,6 +286,17 @@ window.MEMORY_CRAFT = {
           "prix": "10000 FCFA",
           "message": "Un coffret blanc aimanté, des rouleaux noués de rubans irisés et une lettre d'introduction pour commencer la lecture.",
           "badge": ""
+        },
+        {
+          "titre": "Paris",
+          "photos": [
+            "images/boites/2e5f8dea-c76f-48b7-97d0-e4d99379b53a-mxmdecyv0.jpg",
+            "images/boites/eaa26992-2127-4ef0-a2eb-79e7b8b102a2-mxmdecyv1.jpg",
+            "images/boites/95c41796-fba6-429d-8bdf-d3dcee51d7d9-mxmdecyv2.jpg"
+          ],
+          "prix": "",
+          "message": "Ma muse pour les boites a lettres ❤️",
+          "badge": "Nouveau"
         },
         {
           "titre": "Création Rayane",
