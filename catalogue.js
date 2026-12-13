@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 06:02:45
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 06:19:42
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -39,16 +39,6 @@ window.MEMORY_CRAFT = {
           "collection": "a4"
         },
         {
-          "titre": "Kikè",
-          "photos": [
-            "images/cadres/img_5363-mxlcmktd0.jpg"
-          ],
-          "prix": "",
-          "message": "",
-          "badge": "Nouveau",
-          "collection": "a5"
-        },
-        {
           "titre": "Sum shi",
           "photos": [
             "images/cadres/img_3710-mxga0ve20.jpg"
@@ -69,12 +59,12 @@ window.MEMORY_CRAFT = {
           "collection": "a5"
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "For bestfriend",
           "photos": [
-            "images/cadres/temp_image_d67fc4b3-8f60-43fd-8707-bdd42-mxlcw0dq0.jpg"
+            "images/cadres/img_5092-mxg8mspi0.jpg"
           ],
           "prix": "",
-          "message": "Un cadre composé de 12 photos ",
+          "message": "",
           "badge": "Nouveau",
           "collection": "a4"
         },
@@ -100,20 +90,39 @@ window.MEMORY_CRAFT = {
           "collection": "a4"
         },
         {
-          "titre": "For bestfriend",
+          "titre": "Nouvelle création",
           "photos": [
-            "images/cadres/img_5092-mxg8mspi0.jpg"
+            "images/cadres/img_5248-mxg86kvv0.jpg"
           ],
           "prix": "",
-          "message": "",
+          "message": "Un collage de 4 photos ",
+          "badge": "Nouveau",
+          "collection": "a5"
+        },
+        {
+          "titre": "Portrait élégant",
+          "collection": "a5",
+          "photos": [
+            "images/cadres/portrait-blanc.jpeg"
+          ],
+          "prix": "",
+          "message": "Une seule photo, sublimée dans un cadre blanc et cuivre.",
+          "badge": ""
+        },
+        {
+          "titre": "Nouvelle création",
+          "photos": [
+            "images/cadres/temp_image_d67fc4b3-8f60-43fd-8707-bdd42-mxlcw0dq0.jpg"
+          ],
+          "prix": "",
+          "message": "Un cadre composé de 12 photos ",
           "badge": "Nouveau",
           "collection": "a4"
         },
         {
-          "titre": "Création Albéric",
+          "titre": "Kikè",
           "photos": [
-            "images/cadres/img_5242-mxlcyjvc0.jpg",
-            "images/cadres/img_5243-mxlcyjvc1.jpg"
+            "images/cadres/img_5363-mxlcmktd0.jpg"
           ],
           "prix": "",
           "message": "",
@@ -131,22 +140,13 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Portrait élégant",
-          "collection": "a5",
+          "titre": "Création Albéric",
           "photos": [
-            "images/cadres/portrait-blanc.jpeg"
+            "images/cadres/img_5242-mxlcyjvc0.jpg",
+            "images/cadres/img_5243-mxlcyjvc1.jpg"
           ],
           "prix": "",
-          "message": "Une seule photo, sublimée dans un cadre blanc et cuivre.",
-          "badge": ""
-        },
-        {
-          "titre": "Nouvelle création",
-          "photos": [
-            "images/cadres/img_5248-mxg86kvv0.jpg"
-          ],
-          "prix": "",
-          "message": "Un collage de 4 photos ",
+          "message": "",
           "badge": "Nouveau",
           "collection": "a5"
         },
@@ -360,38 +360,6 @@ window.MEMORY_CRAFT = {
           "badge": "Nouveau"
         },
         {
-          "titre": "Création Eloine",
-          "photos": [
-            "images/magazines/img_4208-mxlbpxfn0.jpg",
-            "images/magazines/img_4240-mxlbpxfn1.jpg",
-            "images/magazines/img_4214-mxlbpxfn2.jpg",
-            "images/magazines/img_4241-mxlbpxfn3.jpg",
-            "images/magazines/img_4215-mxlbpxfn4.jpg",
-            "images/magazines/img_4247-mxlbpxfn5.jpg",
-            "images/magazines/img_4205-mxlbpxfn6.jpg",
-            "images/magazines/img_4186-mxlbpxfn7.jpg",
-            "images/magazines/img_4220-mxlbpxfn8.jpg"
-          ],
-          "prix": "12000 FCFA",
-          "message": "",
-          "badge": "Nouveau"
-        },
-        {
-          "titre": "Création Madeleine ",
-          "photos": [
-            "images/magazines/img_5371-mxlbnkc00.jpg",
-            "images/magazines/img_5390-mxlbnkc01.jpg",
-            "images/magazines/img_5392-mxlbnkc02.jpg",
-            "images/magazines/img_5385-mxlbnkc03.jpg",
-            "images/magazines/img_5397-mxlbnkc04.jpg",
-            "images/magazines/img_5381-mxlbnkc05.jpg",
-            "images/magazines/img_5376-mxlbnkc06.jpg"
-          ],
-          "prix": "12000 FCFA",
-          "message": "",
-          "badge": "Nouveau"
-        },
-        {
           "titre": "Amaelle Magazine",
           "photos": [
             "images/magazines/amaelle-01.jpg",
@@ -410,6 +378,23 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
+          "titre": "Création Eloine",
+          "photos": [
+            "images/magazines/img_4208-mxlbpxfn0.jpg",
+            "images/magazines/img_4240-mxlbpxfn1.jpg",
+            "images/magazines/img_4214-mxlbpxfn2.jpg",
+            "images/magazines/img_4241-mxlbpxfn3.jpg",
+            "images/magazines/img_4215-mxlbpxfn4.jpg",
+            "images/magazines/img_4247-mxlbpxfn5.jpg",
+            "images/magazines/img_4205-mxlbpxfn6.jpg",
+            "images/magazines/img_4186-mxlbpxfn7.jpg",
+            "images/magazines/img_4220-mxlbpxfn8.jpg"
+          ],
+          "prix": "12000 FCFA",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
           "titre": "Nadège’s magazine ",
           "photos": [
             "images/magazines/chapter-01.jpg",
@@ -423,6 +408,21 @@ window.MEMORY_CRAFT = {
           "prix": "À partir de 12 000 FCFA",
           "message": "Vingt ans de souvenirs : un mot d'accueil, l'editor's note, nos petits détails à nous et les 20 choses que j'aime chez toi.",
           "badge": ""
+        },
+        {
+          "titre": "Création Madeleine ",
+          "photos": [
+            "images/magazines/img_5371-mxlbnkc00.jpg",
+            "images/magazines/img_5390-mxlbnkc01.jpg",
+            "images/magazines/img_5392-mxlbnkc02.jpg",
+            "images/magazines/img_5385-mxlbnkc03.jpg",
+            "images/magazines/img_5397-mxlbnkc04.jpg",
+            "images/magazines/img_5381-mxlbnkc05.jpg",
+            "images/magazines/img_5376-mxlbnkc06.jpg"
+          ],
+          "prix": "12000 FCFA",
+          "message": "",
+          "badge": "Nouveau"
         },
         {
           "titre": "Twenty-One & Timeless",
@@ -488,17 +488,6 @@ window.MEMORY_CRAFT = {
       "collections": [],
       "articles": [
         {
-          "titre": "Création Moufidath",
-          "photos": [
-            "images/polaroids/img_6564-mxlcg0hm0.jpg",
-            "images/polaroids/img_6561-mxlcg0hm1.jpg",
-            "images/polaroids/img_6559-mxlcg0hm2.jpg"
-          ],
-          "prix": "9 à 1200FCFA",
-          "message": "",
-          "badge": "Nouveau"
-        },
-        {
           "titre": "Animath & Laura",
           "photos": [
             "images/polaroids/img_5791-mxg98jfr0.jpg",
@@ -506,6 +495,17 @@ window.MEMORY_CRAFT = {
             "images/polaroids/img_5796-mxg98jfr2.jpg"
           ],
           "prix": "",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
+          "titre": "Création Moufidath",
+          "photos": [
+            "images/polaroids/img_6564-mxlcg0hm0.jpg",
+            "images/polaroids/img_6561-mxlcg0hm1.jpg",
+            "images/polaroids/img_6559-mxlcg0hm2.jpg"
+          ],
+          "prix": "9 à 1200FCFA",
           "message": "",
           "badge": "Nouveau"
         },
