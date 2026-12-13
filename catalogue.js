@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 23:15:31
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 23:55:58
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -130,7 +130,7 @@ window.MEMORY_CRAFT = {
           "collection": "a5"
         },
         {
-          "titre": "Création sur mesure",
+          "titre": "Création Dulcina",
           "collection": "a5",
           "photos": [
             "images/cadres/cadre-2.jpeg"
