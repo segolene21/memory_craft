@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 11/12/2026 05:05:02
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 05:18:42
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -237,6 +237,55 @@ window.MEMORY_CRAFT = {
       "collections": [],
       "articles": [
         {
+          "titre": "Création Sthéphanie ",
+          "photos": [
+            "images/magazines/img_3817-mxlbrxvb0.jpg",
+            "images/magazines/img_3818-mxlbrxvb1.jpg",
+            "images/magazines/img_3854-mxlbrxvb2.jpg",
+            "images/magazines/img_3820-mxlbrxvb3.jpg",
+            "images/magazines/img_3858-mxlbrxvb4.jpg",
+            "images/magazines/img_3822-mxlbrxvb5.jpg",
+            "images/magazines/img_3847-mxlbrxvb6.jpg",
+            "images/magazines/img_3852-mxlbrxvb7.jpg",
+            "images/magazines/img_3856-mxlbrxvb8.jpg"
+          ],
+          "prix": "12000 FCFA",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
+          "titre": "Création Eloine",
+          "photos": [
+            "images/magazines/img_4208-mxlbpxfn0.jpg",
+            "images/magazines/img_4240-mxlbpxfn1.jpg",
+            "images/magazines/img_4214-mxlbpxfn2.jpg",
+            "images/magazines/img_4241-mxlbpxfn3.jpg",
+            "images/magazines/img_4215-mxlbpxfn4.jpg",
+            "images/magazines/img_4247-mxlbpxfn5.jpg",
+            "images/magazines/img_4205-mxlbpxfn6.jpg",
+            "images/magazines/img_4186-mxlbpxfn7.jpg",
+            "images/magazines/img_4220-mxlbpxfn8.jpg"
+          ],
+          "prix": "12000 FCFA",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
+          "titre": "Création Madeleine ",
+          "photos": [
+            "images/magazines/img_5371-mxlbnkc00.jpg",
+            "images/magazines/img_5390-mxlbnkc01.jpg",
+            "images/magazines/img_5392-mxlbnkc02.jpg",
+            "images/magazines/img_5385-mxlbnkc03.jpg",
+            "images/magazines/img_5397-mxlbnkc04.jpg",
+            "images/magazines/img_5381-mxlbnkc05.jpg",
+            "images/magazines/img_5376-mxlbnkc06.jpg"
+          ],
+          "prix": "12000 FCFA",
+          "message": "",
+          "badge": "Nouveau"
+        },
+        {
           "titre": "Amaelle Magazine",
           "photos": [
             "images/magazines/amaelle-01.jpg",
@@ -250,18 +299,20 @@ window.MEMORY_CRAFT = {
             "images/magazines/amaelle-09.jpg",
             "images/magazines/amaelle-10.jpg"
           ],
-          "prix": "À partir de 12 000 FCFA",
+          "prix": "16000 FCFA",
           "message": "Une couverture dorée, son portrait en pages intérieures, des collages de ses plus beaux moments et le petit mot Memory Craft en quatrième de couverture.",
           "badge": ""
         },
         {
-          "titre": "Chapter, Twenty & Timeless",
+          "titre": "Nadège’s magazine ",
           "photos": [
             "images/magazines/chapter-01.jpg",
             "images/magazines/chapter-02.jpg",
             "images/magazines/chapter-03.jpg",
             "images/magazines/chapter-04.jpg",
-            "images/magazines/chapter-05.jpg"
+            "images/magazines/chapter-05.jpg",
+            "images/magazines/img_6310-mxlbhou20.jpg",
+            "images/magazines/img_6320-mxlbhou21.jpg"
           ],
           "prix": "À partir de 12 000 FCFA",
           "message": "Vingt ans de souvenirs : un mot d'accueil, l'editor's note, nos petits détails à nous et les 20 choses que j'aime chez toi.",
@@ -283,11 +334,20 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Birthday Issue",
+          "titre": "Clémence’s magazine ",
           "photos": [
-            "images/magazines/couverture-birthday.jpeg",
-            "images/magazines/the-end.jpeg",
-            "images/magazines/pages-interieures.jpeg"
+            "images/magazines/img_0115-mxlbkeai0.jpg",
+            "images/magazines/img_0116-mxlbkeaj1.jpg",
+            "images/magazines/img_0117-mxlbkeaj2.jpg",
+            "images/magazines/img_0118-mxlbkeaj3.jpg",
+            "images/magazines/img_0119-mxlbkeaj4.jpg",
+            "images/magazines/img_0120-mxlbkeaj5.jpg",
+            "images/magazines/img_0121-mxlbkeaj6.jpg",
+            "images/magazines/img_0122-mxlbkeaj7.jpg",
+            "images/magazines/img_0123-mxlbkeaj8.jpg",
+            "images/magazines/img_0125-mxlbkeaj9.jpg",
+            "images/magazines/img_0126-mxlbkeaj10.jpg",
+            "images/magazines/img_0127-mxlbkeaj11.jpg"
           ],
           "prix": "À partir de 12 000 FCFA",
           "message": "Couverture façon magazine de mode, pages intérieures et lettre finale.",
