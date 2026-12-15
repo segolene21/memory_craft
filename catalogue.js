@@ -90,7 +90,7 @@ window.MEMORY_CRAFT = {
           "collection": "a4"
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "Anniversary, 4 photos",
           "photos": [
             "images/cadres/img_5248-mxg86kvv0.jpg"
           ],
@@ -110,7 +110,7 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "She is 17",
           "photos": [
             "images/cadres/temp_image_d67fc4b3-8f60-43fd-8707-bdd42-mxlcw0dq0.jpg"
           ],
@@ -171,7 +171,7 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "Mosaïque en cœur",
           "photos": [
             "images/cadres/img_1505-mxld97510.jpg"
           ],
@@ -201,7 +201,7 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "The Birthday Post",
           "photos": [
             "images/cadres/img_4401-mxg8sv0g0.jpg"
           ],
@@ -522,7 +522,7 @@ window.MEMORY_CRAFT = {
           "badge": "Nouveau"
         },
         {
-          "titre": "Nouvelle création",
+          "titre": "Souvenirs en polaroid",
           "photos": [
             "images/polaroids/img_6888-mxg97pk20.jpg"
           ],
