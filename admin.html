@@ -328,24 +328,16 @@ function init(){
 
 /* =================== STATISTIQUES =================== */
 
-function pool(taches, n){
-  var res=new Array(taches.length), i=0;
-  function next(){ if(i>=taches.length) return Promise.resolve(); var k=i++; return taches[k]().then(function(v){res[k]=v;}).then(next); }
-  var w=[]; for(var j=0;j<Math.min(n,taches.length);j++) w.push(next());
-  return Promise.all(w).then(function(){return res;});
-}
-
 function jours(n){
   var out=[], d=new Date(); d.setHours(12,0,0,0);
   for(var i=n-1;i>=0;i--){ var x=new Date(d); x.setDate(d.getDate()-i); out.push(x); }
   return out;
 }
 
-/* Le service de comptage est lent (20 à 30 s par chiffre). Pour rester utilisable :
-   - les derniers chiffres obtenus sont gardés sur l'appareil et affichés tout de suite ;
-   - le chargement se fait par étapes, les chiffres principaux d'abord ;
-   - un chiffre qui n'arrive pas garde sa dernière valeur connue. */
-var CACHE_STATS="mc_stats_cache", chargementEnCours=false;
+/* Tous les chiffres arrivent en une seule lecture de la base Firebase.
+   Les derniers chiffres obtenus sont gardés sur l'appareil : affichés tout de suite,
+   et utilisés si la base ne répond pas (pas de connexion, par exemple). */
+var CACHE_STATS="mc_stats_cache2", chargementEnCours=false;
 function lireCache(){ try{ return JSON.parse(localStorage.getItem(CACHE_STATS))||{v:{}}; }catch(e){ return {v:{}}; } }
 function ecrireCache(v){ try{ localStorage.setItem(CACHE_STATS,JSON.stringify({v:v,t:Date.now()})); }catch(e){} }
 function quand(t){ return new Date(t).toLocaleString("fr-FR",{weekday:"long",hour:"2-digit",minute:"2-digit"}); }
@@ -354,8 +346,8 @@ function charger(){
   if(chargementEnCours) return;
   chargementEnCours=true;
   var btn=$("#refresh"), st=$("#status"), maj=$("#maj");
-  btn.disabled=true;
-  var J=jours(14), tj=S.jour(new Date());
+  btn.disabled=true; btn.textContent="Chargement…";
+  var J=jours(14);
 
   // Créations (un seul compteur par titre : deux créations au même titre le partagent)
   var articles=[], vus={};
@@ -367,47 +359,24 @@ function charger(){
     });
   });
 
-  var etapes=[
-    ["visites","visiteurs","commandes","visites-"+tj,"commandes-"+tj],
-    [], [], articles.map(function(x){return x.cle;})
-  ];
-  J.forEach(function(d){ var j=S.jour(d); if(j!==tj){ etapes[1].push("visites-"+j); etapes[1].push("commandes-"+j); } });
-  DATA.catalogues.forEach(function(c){ etapes[2].push("cmd-"+c.id); etapes[2].push("vues-"+c.id); });
-  var total=etapes.reduce(function(s,e){return s+e.length;},0), recus=0, ok=0;
-
-  var cache=lireCache(), v={};
-  for(var k in cache.v) v[k]=cache.v[k];
+  var cache=lireCache();
+  if(cache.t) afficher(cache.v,J,articles);
   st.style.display="none";
-  if(cache.t){ afficher(v,J,articles); maj.textContent="Chiffres du "+quand(cache.t)+", actualisation en cours…"; }
-  else maj.textContent="Le service est lent : le premier chargement peut prendre quelques minutes.";
 
-  function etape(i){
-    if(i>=etapes.length) return Promise.resolve();
-    var cles=etapes[i];
-    return pool(cles.map(function(k){ return function(){
-      return S.lire(k).then(function(x){ recus++; btn.textContent="Chargement "+recus+" / "+total+"…"; return x; });
-    };}),6).then(function(vals){
-      cles.forEach(function(k,j){ if(vals[j]!==null){ v[k]=vals[j]; ok++; } });
-      afficher(v,J,articles);
-      if(ok) ecrireCache(v);
-    }).then(function(){ return etape(i+1); });
-  }
-  btn.textContent="Chargement 0 / "+total+"…";
-
-  etape(0).then(function(){
-    if(!ok){
+  S.lireTout().then(function(v){
+    if(v===null){
       st.style.display="block";
-      st.textContent="Le service de statistiques ne répond pas pour le moment. "+(cache.t?"Les chiffres affichés sont ceux du "+quand(cache.t)+". ":"")+"Réessaie dans quelques minutes.";
-      maj.textContent="";
-    } else {
-      if(ok<total){ st.style.display="block"; st.textContent="Le service est lent : "+(total-ok)+" chiffre(s) sur "+total+" n'ont pas pu être actualisés et gardent leur dernière valeur connue."; }
-      maj.textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+      st.textContent="Les statistiques ne répondent pas pour le moment (connexion internet ?). "+(cache.t?"Les chiffres affichés sont ceux du "+quand(cache.t)+". ":"")+"Réessaie dans un instant.";
+      return;
     }
+    ecrireCache(v);
+    afficher(v,J,articles);
+    maj.textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   }).finally(function(){ chargementEnCours=false; btn.disabled=false; btn.textContent="Actualiser"; });
 }
 
 function afficher(v,J,articles){
-    var n=function(k){return v[k]||0;};
+    var n=function(k){return v[S.cleBase(k)]||0;};
 
     compte($('[data-k="visites"]'), n("visites"));
     compte($('[data-k="visiteurs"]'), n("visiteurs"));

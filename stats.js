@@ -1,15 +1,19 @@
 /* =====================================================================
    STATISTIQUES MEMORY CRAFT
-   Compteurs anonymes stockés sur un service gratuit (Abacus), sans
-   compte à créer et sans cookie publicitaire. Aucune donnée
-   personnelle n'est envoyée : seulement des compteurs (+1).
+   Compteurs anonymes stockés dans la base Firebase de Memory Craft
+   (Realtime Database, formule gratuite), sans cookie publicitaire.
+   Aucune donnée personnelle n'est envoyée : seulement des compteurs (+1).
+   Les règles de la base n'autorisent que +1 : impossible d'effacer
+   ou de modifier les chiffres depuis le site.
+   - stats/      : les compteurs, depuis le passage à Firebase (15/12/2026)
+   - historique/ : les chiffres de l'ancien service (Abacus) au moment du
+                   passage, écrits une seule fois puis verrouillés.
+   Le chiffre affiché = historique + stats.
    ===================================================================== */
 
 window.MC_STATS = (function () {
 
-  var API = "https://abacus.jasoncameron.dev";
-  var NS  = "memorycraft-bj-lancement";   // ne pas changer, sinon les compteurs repartent à zéro
-                                          // (remis à zéro le 10/12/2026, avant le partage du lien)
+  var DB = "https://memory-craft-stats-default-rtdb.europe-west1.firebasedatabase.app";
 
   /* On ne compte que le vrai site en ligne : pas le fichier ouvert sur l'ordinateur,
      pas l'ancienne adresse .../Projet, pas les robots. */
@@ -43,24 +47,35 @@ window.MC_STATS = (function () {
     try { return !!s && s.getItem("mc_owner") === "1"; } catch (e) { return false; }
   }
 
+  /* Firebase n'accepte pas le point dans un nom de compteur */
+  function cleBase(cle) { return slug(cle).replace(/\./g, "_"); }
+
   function hit(cle) {
     if (estProprietaire() || !vraiSite() || robot()) return;
-    try { fetch(API + "/hit/" + NS + "/" + slug(cle), { keepalive: true }).catch(function () {}); } catch (e) {}
+    var url = DB + "/stats/" + cleBase(cle) + ".json", corps = '{".sv":{"increment":1}}';
+    try {
+      fetch(url, { method: "PUT", body: corps, keepalive: true })
+        .catch(function () { return fetch(url, { method: "PUT", body: corps }); })
+        .catch(function () {});
+    } catch (e) {}
   }
 
-  /* Renvoie le nombre, 0 si le compteur n'existe pas encore, null si le service ne répond pas.
-     Le service peut mettre 20 à 30 s à répondre : on attend jusqu'à 45 s par défaut. */
-  function lire(cle, delai) {
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, delai || 45000) : null;
-    return fetch(API + "/get/" + NS + "/" + slug(cle), ctrl ? { signal: ctrl.signal } : {})
-      .then(function (r) {
-        clearTimeout(t);
-        if (r.status === 404) return 0;
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json().then(function (j) { return j.value || 0; });
-      })
-      .catch(function () { return null; });
+  /* Lit tous les chiffres en une fois. Renvoie { compteur: nombre } (historique + stats),
+     ou null si la base ne répond pas. */
+  function lireTout() {
+    function get(chemin) {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      return fetch(DB + "/" + chemin + ".json", { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    }
+    return Promise.all([get("stats"), get("historique")]).then(function (res) {
+      var v = {};
+      res.forEach(function (o) {
+        for (var k in (o || {})) if (typeof o[k] === "number") v[k] = (v[k] || 0) + o[k];
+      });
+      return v;
+    }).catch(function () { return null; });
   }
 
   /* Une visite = une session de navigation ; un visiteur = un appareil */
@@ -107,7 +122,7 @@ window.MC_STATS = (function () {
   })();
 
   return {
-    slug: slug, jour: jour, lire: lire, articleId: articleId,
+    slug: slug, cleBase: cleBase, jour: jour, lireTout: lireTout, articleId: articleId,
     compterVisite: compterVisite, compterCommande: compterCommande, compterVueCatalogue: compterVueCatalogue,
     estProprietaire: estProprietaire,
     setProprietaire: function (oui) {
