@@ -358,6 +358,9 @@
     if (prix) lignes.push("Prix indiqué : " + prix);
     if (occ) lignes.push("Occasion : " + occ);
     if (date) lignes.push("Date d'anniversaire : " + date.split("-").reverse().join("/"));
+    /* lien vers la photo que le client regardait, pour savoir exactement quelle création il a choisie */
+    var vue = a.photos[idx] || a.photos[0];
+    if (vue) { try { lignes.push("Photo : " + new URL(vue, location.href).href); } catch (er) {} }
     if (STATS) STATS.compterCommande(cat.id, STATS.articleId(cat.id, a.titre));
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lignes.join("\n")), "_blank", "noopener");
   });

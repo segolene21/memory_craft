@@ -341,23 +341,72 @@ function jours(n){
   return out;
 }
 
+/* Le service de comptage est lent (20 à 30 s par chiffre). Pour rester utilisable :
+   - les derniers chiffres obtenus sont gardés sur l'appareil et affichés tout de suite ;
+   - le chargement se fait par étapes, les chiffres principaux d'abord ;
+   - un chiffre qui n'arrive pas garde sa dernière valeur connue. */
+var CACHE_STATS="mc_stats_cache", chargementEnCours=false;
+function lireCache(){ try{ return JSON.parse(localStorage.getItem(CACHE_STATS))||{v:{}}; }catch(e){ return {v:{}}; } }
+function ecrireCache(v){ try{ localStorage.setItem(CACHE_STATS,JSON.stringify({v:v,t:Date.now()})); }catch(e){} }
+function quand(t){ return new Date(t).toLocaleString("fr-FR",{weekday:"long",hour:"2-digit",minute:"2-digit"}); }
+
 function charger(){
-  var btn=$("#refresh"); btn.disabled=true; btn.textContent="Chargement…";
-  var J=jours(14), cles=["visites","visiteurs","commandes"];
-  J.forEach(function(d){ cles.push("visites-"+S.jour(d)); });
-  J.forEach(function(d){ cles.push("commandes-"+S.jour(d)); });
-  var articles=[];
+  if(chargementEnCours) return;
+  chargementEnCours=true;
+  var btn=$("#refresh"), st=$("#status"), maj=$("#maj");
+  btn.disabled=true;
+  var J=jours(14), tj=S.jour(new Date());
+
+  // Créations (un seul compteur par titre : deux créations au même titre le partagent)
+  var articles=[], vus={};
   DATA.catalogues.forEach(function(c){
-    cles.push("cmd-"+c.id); cles.push("vues-"+c.id);
-    c.articles.forEach(function(a){ var id=S.articleId(c.id,a.titre); articles.push({cat:c,a:a,cle:"cmd-"+id}); cles.push("cmd-"+id); });
+    c.articles.forEach(function(a){
+      var cle="cmd-"+S.articleId(c.id,a.titre);
+      if(vus[cle]) return; vus[cle]=1;
+      articles.push({cat:c,a:a,cle:cle});
+    });
   });
 
-  pool(cles.map(function(k){return function(){return S.lire(k);};}),6).then(function(vals){
-    var v={}; cles.forEach(function(k,i){v[k]=vals[i];});
-    var echec = vals.every(function(x){return x===null;});
-    var st=$("#status");
-    if(echec){ st.style.display="block"; st.textContent="Le service de statistiques ne répond pas pour le moment (connexion internet ?). Réessaie dans quelques minutes."; }
-    else st.style.display="none";
+  var etapes=[
+    ["visites","visiteurs","commandes","visites-"+tj,"commandes-"+tj],
+    [], [], articles.map(function(x){return x.cle;})
+  ];
+  J.forEach(function(d){ var j=S.jour(d); if(j!==tj){ etapes[1].push("visites-"+j); etapes[1].push("commandes-"+j); } });
+  DATA.catalogues.forEach(function(c){ etapes[2].push("cmd-"+c.id); etapes[2].push("vues-"+c.id); });
+  var total=etapes.reduce(function(s,e){return s+e.length;},0), recus=0, ok=0;
+
+  var cache=lireCache(), v={};
+  for(var k in cache.v) v[k]=cache.v[k];
+  st.style.display="none";
+  if(cache.t){ afficher(v,J,articles); maj.textContent="Chiffres du "+quand(cache.t)+", actualisation en cours…"; }
+  else maj.textContent="Le service est lent : le premier chargement peut prendre quelques minutes.";
+
+  function etape(i){
+    if(i>=etapes.length) return Promise.resolve();
+    var cles=etapes[i];
+    return pool(cles.map(function(k){ return function(){
+      return S.lire(k).then(function(x){ recus++; btn.textContent="Chargement "+recus+" / "+total+"…"; return x; });
+    };}),6).then(function(vals){
+      cles.forEach(function(k,j){ if(vals[j]!==null){ v[k]=vals[j]; ok++; } });
+      afficher(v,J,articles);
+      if(ok) ecrireCache(v);
+    }).then(function(){ return etape(i+1); });
+  }
+  btn.textContent="Chargement 0 / "+total+"…";
+
+  etape(0).then(function(){
+    if(!ok){
+      st.style.display="block";
+      st.textContent="Le service de statistiques ne répond pas pour le moment. "+(cache.t?"Les chiffres affichés sont ceux du "+quand(cache.t)+". ":"")+"Réessaie dans quelques minutes.";
+      maj.textContent="";
+    } else {
+      if(ok<total){ st.style.display="block"; st.textContent="Le service est lent : "+(total-ok)+" chiffre(s) sur "+total+" n'ont pas pu être actualisés et gardent leur dernière valeur connue."; }
+      maj.textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+    }
+  }).finally(function(){ chargementEnCours=false; btn.disabled=false; btn.textContent="Actualiser"; });
+}
+
+function afficher(v,J,articles){
     var n=function(k){return v[k]||0;};
 
     compte($('[data-k="visites"]'), n("visites"));
@@ -397,22 +446,21 @@ function charger(){
       it.appendChild(el("div","c",nf.format(o.v)));
       top.appendChild(it);
     });
-
-    $("#maj").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-  }).finally(function(){ btn.disabled=false; btn.textContent="Actualiser"; });
 }
 
-/* Compteur animé */
+/* Compteur animé (repart de la valeur affichée, pour les mises à jour par étapes) */
 function compte(node, cible, dec, suffixe){
   dec=dec||0; suffixe=suffixe||"";
-  var debut=performance.now(), dur=1400;
+  var depart=node._v||0; node._v=cible;
+  if(node._raf) cancelAnimationFrame(node._raf);
+  var debut=performance.now(), dur=depart===cible?0:1400;
   var fmt=new Intl.NumberFormat("fr-FR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
   function step(t){
-    var p=Math.min(1,(t-debut)/dur), e=1-Math.pow(1-p,4);
-    node.textContent=fmt.format(cible*e)+suffixe;
-    if(p<1) requestAnimationFrame(step);
+    var p=dur?Math.min(1,(t-debut)/dur):1, e=1-Math.pow(1-p,4);
+    node.textContent=fmt.format(depart+(cible-depart)*e)+suffixe;
+    if(p<1) node._raf=requestAnimationFrame(step);
   }
-  requestAnimationFrame(step);
+  node._raf=requestAnimationFrame(step);
 }
 
 /* Diagramme en barres (une seule série) */

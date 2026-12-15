@@ -48,10 +48,11 @@ window.MC_STATS = (function () {
     try { fetch(API + "/hit/" + NS + "/" + slug(cle), { keepalive: true }).catch(function () {}); } catch (e) {}
   }
 
-  /* Renvoie le nombre, 0 si le compteur n'existe pas encore, null si le service ne répond pas */
-  function lire(cle) {
+  /* Renvoie le nombre, 0 si le compteur n'existe pas encore, null si le service ne répond pas.
+     Le service peut mettre 20 à 30 s à répondre : on attend jusqu'à 45 s par défaut. */
+  function lire(cle, delai) {
     var ctrl = window.AbortController ? new AbortController() : null;
-    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, delai || 45000) : null;
     return fetch(API + "/get/" + NS + "/" + slug(cle), ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
         clearTimeout(t);
