@@ -521,26 +521,75 @@ function barres(box, data, unite, couleur){
 
 var brouillon, courant=0, apercus={}, fichiers={}; // photos choisies mais pas encore publiées : chemin -> aperçu / fichier
 
-function cloneData(){ return JSON.parse(JSON.stringify({whatsapp:DATA.whatsapp,catalogues:DATA.catalogues,emballages:DATA.emballages||{titre:"Nos emballages",accroche:"",message:"",prix:"",photos:[]}})); }
+var EMB_VIDE={titre:"Nos emballages",accroche:"",message:"",prix:"",photos:[]};
+function normaliser(d){ return {whatsapp:d.whatsapp,catalogues:d.catalogues,emballages:d.emballages||EMB_VIDE}; }
+function empreinteData(d){ return JSON.stringify(normaliser(d)); }
+function cloneData(){ return JSON.parse(empreinteData(DATA)); }
+
+/* « Base » du brouillon = le catalogue en ligne au moment où le brouillon a été commencé
+   (ou le dernier catalogue publié depuis cet appareil). Elle sert à savoir si le catalogue
+   en ligne a été modifié ailleurs entre-temps, pour ne pas écraser ces changements. */
+function lireBase(){ try{ return localStorage.getItem("mc_brouillon_base"); }catch(e){ return null; } }
+function ecrireBase(txt){ try{ localStorage.setItem("mc_brouillon_base",txt); }catch(e){} }
+function effacerBrouillon(){ try{ localStorage.removeItem("mc_brouillon"); localStorage.removeItem("mc_brouillon_base"); }catch(e){} }
+
 function sauver(){
+  if(!lireBase()) ecrireBase(empreinteData(DATA));
   try{ localStorage.setItem("mc_brouillon",JSON.stringify(brouillon)); }catch(e){}
   $("#ed-state").textContent="Brouillon enregistré sur cet appareil. Clique « Publier sur le site » quand tu es prête.";
 }
 
 function editeur(){
-  try{ var b=localStorage.getItem("mc_brouillon"); brouillon=b?JSON.parse(b):cloneData(); }catch(e){ brouillon=cloneData(); }
-  /* le brouillon déjà en ligne n'est plus un brouillon */
-  if(JSON.stringify(brouillon)===JSON.stringify(cloneData())){ try{localStorage.removeItem("mc_brouillon");}catch(e){} }
-  else if(localStorage.getItem("mc_brouillon")) $("#ed-state").textContent="Brouillon en cours (pas encore publié, ou publication en cours de mise en ligne).";
+  var b=null; try{ b=localStorage.getItem("mc_brouillon"); }catch(e){}
+  try{ brouillon=b?JSON.parse(b):cloneData(); }catch(e){ b=null; brouillon=cloneData(); }
+  var enLigne=empreinteData(DATA), monBrouillon=empreinteData(brouillon), base=lireBase();
+  if(!b || monBrouillon===enLigne){
+    /* pas de brouillon, ou brouillon déjà en ligne : ce n'est plus un brouillon */
+    effacerBrouillon(); brouillon=cloneData();
+  } else if(base===enLigne || base===monBrouillon){
+    /* brouillon commencé à partir du catalogue en ligne actuel, ou publié et en cours de mise en ligne */
+    $("#ed-state").textContent="Brouillon en cours (pas encore publié, ou publication en cours de mise en ligne).";
+  } else {
+    /* le catalogue en ligne a changé depuis le début du brouillon (publication depuis un autre appareil ?) */
+    if(confirm("Attention : le catalogue en ligne a été modifié depuis que tu as commencé le brouillon enregistré sur cet appareil (peut-être depuis un autre téléphone).\n\n"+
+               "OK = effacer ce vieux brouillon et repartir du catalogue en ligne (recommandé).\n"+
+               "Annuler = garder le vieux brouillon (le publier remplacerait les changements faits ailleurs).")){
+      effacerBrouillon(); brouillon=cloneData();
+      $("#ed-state").textContent="Vieux brouillon effacé : tu repars du catalogue en ligne.";
+    } else {
+      $("#ed-state").textContent="Vieux brouillon conservé. Attention : le publier remplacera les changements faits depuis un autre appareil.";
+    }
+  }
   $("#ed-dl").addEventListener("click",telecharger);
   $("#ed-pub").addEventListener("click",publier);
   initGithub();
   $("#ed-reset").addEventListener("click",function(){
     if(!confirm("Effacer le brouillon et revenir au catalogue actuellement en ligne ?")) return;
-    try{localStorage.removeItem("mc_brouillon");}catch(e){}
+    effacerBrouillon(); apercus={}; fichiers={};
     brouillon=cloneData(); courant=0; $("#ed-state").textContent="Aucune modification."; rendre();
   });
+  /* photos choisies mais pas encore envoyées : elles seraient perdues en fermant la page */
+  window.addEventListener("beforeunload",function(e){
+    if(!photosEnAttente().length) return;
+    e.preventDefault(); e.returnValue="";
+  });
   rendre();
+}
+
+/* toutes les photos utilisées par le brouillon */
+function photosUtilisees(){
+  var u={};
+  brouillon.catalogues.forEach(function(k){ k.articles.forEach(function(a){ a.photos.forEach(function(p){ u[p]=1; }); }); });
+  ((brouillon.emballages&&brouillon.emballages.photos)||[]).forEach(function(p){ u[p]=1; });
+  return u;
+}
+function photosEnAttente(){ var u=photosUtilisees(); return Object.keys(fichiers).filter(function(p){ return u[p]; }); }
+/* photos du brouillon qui ne sont pas dans le catalogue en ligne et dont le fichier n'est plus sur cet appareil */
+function photosNouvellesSansFichier(){
+  var enLigne={}, u=photosUtilisees();
+  normaliser(DATA).catalogues.forEach(function(k){ k.articles.forEach(function(a){ a.photos.forEach(function(p){ enLigne[p]=1; }); }); });
+  (normaliser(DATA).emballages.photos||[]).forEach(function(p){ enLigne[p]=1; });
+  return Object.keys(u).filter(function(p){ return !enLigne[p] && !fichiers[p]; });
 }
 
 function rendre(){
@@ -619,8 +668,14 @@ function rendre(){
   var head=el("div"); head.style.cssText="display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;gap:10px;flex-wrap:wrap";
   head.appendChild(el("h2","titre-creations","Créations"));
   var aa=el("button","btn small","+ Ajouter une création");
-  aa.addEventListener("click",function(){ c.articles.unshift({titre:"Nouvelle création",photos:[],prix:"",message:"",badge:"Nouveau"}); sauver(); rendre(); });
+  aa.addEventListener("click",function(){
+    var t=prompt("Titre de la nouvelle création (ex. Cadre anniversaire 21 ans) :"); if(t==null) return;
+    t=t.trim(); if(!t){ alert("Donne un titre à la création : il sert à reconnaître les commandes."); return; }
+    if(titreDouble(c,t)){ alert("Une création de ce catalogue s'appelle déjà « "+t+" ». Choisis un titre différent, sinon leurs commandes seraient comptées ensemble."); return; }
+    c.articles.unshift({titre:t,photos:[],prix:"",message:"",badge:"Nouveau"}); sauver(); rendre();
+  });
   head.appendChild(aa); body.appendChild(head);
+  body.appendChild(el("p","hint","Chaque création doit avoir un titre différent : les commandes sont comptées par titre. Changer le titre d'une création remet son compteur de commandes à zéro."));
 
   var list=el("div","items");
   c.articles.forEach(function(a,i){
@@ -629,13 +684,21 @@ function rendre(){
     if(!a.photos.length) th.appendChild(el("div","miss","Pas encore de photo"));
     a.photos.forEach(function(p){
       var im=el("img"); im.alt=""; im.src=apercus[p]||p;
-      im.onerror=function(){ var m=el("div","miss","Introuvable : "+p+"\n(copie la photo dans ce dossier)"); im.replaceWith(m); };
+      im.onerror=function(){ var m=el("div","miss","Photo introuvable : "+p+"\n(si la page a été fermée avant de publier, la photo est perdue : retire cette ligne et remets la photo avec « Ajouter des photos »)"); im.replaceWith(m); };
       th.appendChild(im);
     });
     it.appendChild(th);
 
     var g=el("div","item-grid");
-    g.appendChild(champ("Titre",a,"titre"));
+    var ct=champ("Titre",a,"titre"), ancien=a.titre;
+    ct.querySelector("input").addEventListener("change",function(){
+      var t=a.titre.trim();
+      if(!t){ alert("Le titre ne peut pas être vide."); a.titre=ancien; sauver(); rendre(); return; }
+      if(titreDouble(c,t,a)){ alert("Une autre création de ce catalogue s'appelle déjà « "+t+" ». Choisis un titre différent, sinon leurs commandes seraient comptées ensemble."); a.titre=ancien; sauver(); rendre(); return; }
+      ancien=a.titre;
+    });
+    if(titreDouble(c,a.titre,a)) ct.appendChild(el("span","alerte","Ce titre est utilisé par une autre création de ce catalogue : change-le."));
+    g.appendChild(ct);
     g.appendChild(champ(c.collections&&c.collections.length?"Prix (vide = prix de la collection)":"Prix",a,"prix"));
     var m=champ("Message / description",a,"message",true); m.classList.add("full"); g.appendChild(m);
     if(c.collections && c.collections.length){
@@ -700,6 +763,12 @@ function rendreEmballages(body){
   body.appendChild(box);
 }
 
+/* deux créations du même catalogue avec le même titre partageraient le même compteur de commandes */
+function titreDouble(c,titre,sauf){
+  var id=S.articleId(c.id,titre);
+  return c.articles.some(function(x){ return x!==sauf && S.articleId(c.id,x.titre)===id; });
+}
+
 function champ(label,obj,cle,multi){
   var l=el("label","field"); l.appendChild(document.createTextNode(label));
   var i=el(multi?"textarea":"input"); i.value=obj[cle]||"";
@@ -715,7 +784,12 @@ function input(obj,cle,ph){
 
 function verifierVides(action){
   var vides=[];
-  brouillon.catalogues.forEach(function(c){ c.articles.forEach(function(a){ if(!a.photos.length) vides.push(c.nom+" › "+a.titre); }); });
+  var doubles=[];
+  brouillon.catalogues.forEach(function(c){ c.articles.forEach(function(a){
+    if(!a.photos.length) vides.push(c.nom+" › "+a.titre);
+    if(titreDouble(c,a.titre,a) && doubles.indexOf(c.nom+" › "+a.titre)<0) doubles.push(c.nom+" › "+a.titre);
+  }); });
+  if(doubles.length && !confirm("Plusieurs créations portent le même titre (leurs commandes seront comptées ensemble) :\n- "+doubles.join("\n- ")+"\n\n"+action+" quand même ?")) return false;
   return !vides.length || confirm("Ces créations n'ont pas de photo :\n- "+vides.join("\n- ")+"\n\n"+action+" quand même ?");
 }
 function texteCatalogue(){
@@ -784,6 +858,28 @@ function envoyer(c,chemin,b64,message){
     })
     .then(function(r){ if(!r.ok) throw ghErreur(r); return r.json(); });
 }
+/* Catalogue réellement en ligne sur GitHub (sans le délai de mise à jour du site).
+   Renvoie son empreinte, ou null s'il n'a pas pu être lu (fichier modifié à la main, etc.). */
+function lireEnLigne(c){
+  var h={"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json"};
+  return fetch(ghUrl(c,"catalogue.js")+"?ref="+encodeURIComponent(c.branch||"main"),{headers:h,cache:"no-store"})
+    .then(function(r){ if(r.status===404) return null; if(!r.ok) throw ghErreur(r); return r.json(); })
+    .then(function(j){
+      if(!j || !j.content) return null;
+      try{
+        var bin=atob(j.content.replace(/\s/g,"")), oct=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) oct[i]=bin.charCodeAt(i);
+        var txt=new TextDecoder().decode(oct), deb=txt.indexOf("{",txt.indexOf("window.MEMORY_CRAFT")), fin=txt.lastIndexOf("}");
+        return empreinteData(JSON.parse(txt.slice(deb,fin+1)));
+      }catch(e){ return null; }
+    });
+}
+function existeEnLigne(c,chemin){
+  var h={"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json"};
+  return fetch(ghUrl(c,chemin)+"?ref="+encodeURIComponent(c.branch||"main"),{method:"HEAD",headers:h,cache:"no-store"})
+    .then(function(r){ return r.status!==404; })
+    .catch(function(){ return true; }); // en cas de doute, on ne bloque pas
+}
 function compresser(f,mini){
   return new Promise(function(ok,ko){
     var img=new Image();
@@ -809,15 +905,39 @@ function publier(){
   var c=ghConfig();
   if(!c.token){ $("#gh-box").open=true; $("#gh-box").scrollIntoView({behavior:"smooth"}); alert("Remplis d'abord « Connexion à GitHub »."); return; }
   if(!verifierVides("Publier")) return;
-  var utilisees={};
-  brouillon.catalogues.forEach(function(k){ k.articles.forEach(function(a){ a.photos.forEach(function(p){ utilisees[p]=1; }); }); });
-  ((brouillon.emballages&&brouillon.emballages.photos)||[]).forEach(function(p){ utilisees[p]=1; });
-  var aEnvoyer=Object.keys(fichiers).filter(function(p){ return utilisees[p]; });
+  var aEnvoyer=photosEnAttente();
   var btn=$("#ed-pub"), etat=$("#ed-state");
-  btn.disabled=true; btn.textContent="Publication…";
-  var chaine=Promise.resolve(), fait=0;
+  btn.disabled=true; btn.textContent="Vérifications…";
+  etat.textContent="Vérification du catalogue en ligne et des photos…";
+  var publie=empreinteData(brouillon), arrete=false;
+
+  /* 1. Le catalogue en ligne a-t-il été modifié ailleurs depuis le début du brouillon ? */
+  var chaine=lireEnLigne(c).then(function(enLigne){
+    var base=lireBase()||empreinteData(DATA);
+    if(enLigne!==null && enLigne!==base && enLigne!==publie){
+      if(!confirm("Attention : le catalogue en ligne a été modifié depuis que tu as commencé ce brouillon (peut-être depuis un autre téléphone).\n\n"+
+                  "Publier maintenant remplacera ces changements par ton brouillon.\n\n"+
+                  "Conseil : clique Annuler, puis « Annuler le brouillon » et refais tes modifications à partir du catalogue en ligne.\n\nPublier quand même ?")){
+        arrete=true; etat.textContent="Publication annulée : rien n'a été modifié en ligne."; return;
+      }
+    }
+    /* 2. Photos ajoutées dont le fichier a été perdu (page fermée avant la publication) */
+    return Promise.all(photosNouvellesSansFichier().map(function(p){
+      return existeEnLigne(c,p).then(function(ok){ return ok?null:p; });
+    })).then(function(l){
+      var perdues=l.filter(Boolean);
+      if(perdues.length){
+        alert("Ces photos ne sont plus sur cet appareil et ne sont pas en ligne (la page a sans doute été fermée avant de publier) :\n- "+perdues.join("\n- ")+
+              "\n\nRetire-les de leur création (champ « Photos ») et remets-les avec « Ajouter des photos », puis publie à nouveau.");
+        arrete=true; etat.textContent="Publication annulée : "+perdues.length+" photo(s) perdue(s) à remettre. Rien n'a été modifié en ligne.";
+      }
+    });
+  });
+  var fait=0;
   aEnvoyer.forEach(function(chemin){
     chaine=chaine.then(function(){
+      if(arrete || !fichiers[chemin]) return;
+      btn.textContent="Publication…";
       etat.textContent="Envoi des photos : "+(fait+1)+" / "+aEnvoyer.length+"…";
       return compresser(fichiers[chemin]).then(base64Blob).then(function(b64){ return envoyer(c,chemin,b64,"Photo ajoutée depuis l'espace privé"); })
         .then(function(){ return compresser(fichiers[chemin],true).then(base64Blob); })
@@ -826,10 +946,15 @@ function publier(){
     });
   });
   chaine.then(function(){
+    if(arrete) return;
+    btn.textContent="Publication…";
     etat.textContent="Mise à jour du catalogue…";
-    return envoyer(c,"catalogue.js",base64Texte(texteCatalogue()),"Catalogue mis à jour depuis l'espace privé");
-  }).then(function(){
-    etat.textContent="Publié. Le site se met à jour d'ici 1 à 2 minutes : recharge-le ensuite pour voir tes changements.";
+    var envoye=empreinteData(brouillon);
+    return envoyer(c,"catalogue.js",base64Texte(texteCatalogue()),"Catalogue mis à jour depuis l'espace privé").then(function(){
+      /* ce qui vient d'être publié devient la nouvelle base du brouillon */
+      ecrireBase(envoye);
+      etat.textContent="Publié. Le site se met à jour d'ici 1 à 2 minutes : recharge-le ensuite pour voir tes changements.";
+    });
   }).catch(function(err){
     etat.textContent="La publication n'a pas abouti : "+err.message+" Rien n'est perdu, tu peux réessayer.";
   }).then(function(){ btn.disabled=false; btn.textContent="Publier sur le site"; });
