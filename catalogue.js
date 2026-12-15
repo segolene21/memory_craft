@@ -1,5 +1,5 @@
 /* =====================================================================
-   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 13/12/2026 23:55:58
+   CATALOGUE MEMORY CRAFT : généré depuis admin.html le 15/12/2026 04:41:53
    Photos : images/<catalogue>/  ·  Modifiable aussi à la main.
    ===================================================================== */
 
@@ -201,7 +201,7 @@ window.MEMORY_CRAFT = {
           "badge": ""
         },
         {
-          "titre": "Création Pamela",
+          "titre": "Nouvelle création",
           "photos": [
             "images/cadres/img_4401-mxg8sv0g0.jpg"
           ],
@@ -542,7 +542,7 @@ window.MEMORY_CRAFT = {
           "badge": "Nouveau"
         },
         {
-          "titre": "Création Charles",
+          "titre": "Nos polaroids",
           "photos": [
             "images/polaroids/img_5317-mxg92ilq0.jpg",
             "images/polaroids/img_7163-mxldih3m0.jpg"
